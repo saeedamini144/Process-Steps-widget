@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Process Steps — Elementor Widget Demo</title>
+<meta name="description" content="Live demo of the PSW Process Steps Elementor widget: sticky scroll reveal, scroll-linked line, image per step, progress indicator, reveal-on-scroll and RTL.">
+
+<!-- The plugin's real stylesheet (same file Elementor enqueues via get_style_depends) -->
+<link rel="stylesheet" href="psw-widgets/assets/css/process-steps.css">
+
+<!-- What Elementor generates from the widget's control defaults + each demo's style settings -->
+<style id="psw-demo-generated">
+	/* Control default: Step Layout (mobile) = Inline */
+	@media (max-width: 767px) {
+		.elementor-widget-psw-process-steps .psw-steps__item {
+			--psw-item-cols: var(--psw-num-width, 44px) minmax(0, 1fr);
+			--psw-num-row: 1 / span 2;
+			--psw-content-col: 2;
+			--psw-num-margin: 0;
+			--psw-item-align: baseline;
+		}
+	}
+
+	/* Control default when "Image per Step" is on: Columns = 1 */
+	.elementor-widget-psw-process-steps .psw-steps--has-media .psw-steps__list {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	/* Pinned demos: Sticky Header Offset = 64px */
+	#demo1 .psw-steps,
+	#demo2 .psw-steps,
+	#demo4 .psw-steps { --psw-offset: 64px; }
+
+	/* Demo 3: Columns 3, Top Line 2px #1a1a1a, hover color, Number weight 400 */
+	@media (min-width: 1025px) {
+		#demo3 .psw-steps__list { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 56px; }
+	}
+	#demo3 .psw-steps__item { --psw-line-color: #1a1a1a; --psw-line-height: 2px; }
+	#demo3 .psw-steps__item:hover { --psw-line-color: #2f6f5e; }
+	#demo3 .psw-steps__number { font-weight: 400; }
+	#demo3 .psw-steps__item:hover .psw-steps__number,
+	#demo3 .psw-steps__item:hover .psw-steps__title { color: #2f6f5e; }
+
+	/* Demo 4: Typography for Persian text */
+	#demo4 .psw-steps__list,
+	#demo4 .psw-steps__meta { font-family: Tahoma, "Segoe UI", "Noto Sans Arabic", sans-serif; }
+	#demo4 .psw-steps__text { line-height: 1.9; }
+</style>
+<!-- Updated live by the Demo 1 control panel -->
+<style id="psw-demo1-live"></style>
+
+<!-- Demo page chrome (not part of the widget) -->
+<style>
+	:root {
+		--ink: #1a1a1a;
+		--muted: #5f5f5f;
+		--rule: #e3e3e3;
+		--paper: #ffffff;
+		--tint: #f6f5f2;
+		--accent: #2f6f5e;
+		--header-h: 64px;
+		--sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+	}
+
+	*, *::before, *::after { box-sizing: border-box; }
+
+	html { scroll-padding-top: var(--header-h); }
+
+	@media (prefers-reduced-motion: no-preference) {
+		html { scroll-behavior: smooth; }
+	}
+
+	body {
+		margin: 0;
+		background: var(--paper);
+		color: var(--ink);
+		font-family: var(--sans);
+		font-size: 16px;
+		line-height: 1.6;
+		-webkit-font-smoothing: antialiased;
+	}
+
+	a { color: inherit; }
+
+	:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+	.skip-link {
+		position: absolute;
+		inset-inline-start: 16px;
+		top: -100px;
+		z-index: 100;
+		padding: 8px 14px;
+		background: var(--ink);
+		color: #fff;
+		text-decoration: none;
+	}
+	.skip-link:focus { top: 12px; }
+
+	/* ---- Fixed header (the reason for the 64px offset) ---- */
+	.demo-header {
+		position: fixed;
+		inset: 0 0 auto 0;
+		z-index: 50;
+		height: var(--header-h);
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 24px;
+		padding-inline: clamp(16px, 4vw, 40px);
+		background: rgba(255, 255, 255, 0.94);
+		backdrop-filter: saturate(1.4) blur(8px);
+		border-bottom: 1px solid var(--rule);
+	}
+
+	.demo-header__brand {
+		font-weight: 700;
+		letter-spacing: 0.2px;
+		text-decoration: none;
+		white-space: nowrap;
+	}
+	.demo-header__brand span { font-weight: 300; color: var(--muted); }
+
+	.demo-header nav { display: flex; gap: clamp(12px, 2.5vw, 28px); font-size: 14px; }
+	.demo-header nav a { text-decoration: none; color: var(--muted); padding-block: 6px; }
+	.demo-header nav a:hover { color: var(--ink); }
+
+	@media (max-width: 560px) {
+		.demo-header nav { gap: 12px; font-size: 13px; }
+		.demo-header__brand span { display: none; }
+	}
+
+	main { padding-top: var(--header-h); }
+
+	.wrap {
+		max-width: 1240px;
+		margin-inline: auto;
+		padding-inline: clamp(16px, 4vw, 26px);
+	}
+
+	/* ---- Hero ---- */
+	.hero {
+		min-height: calc(88svh - var(--header-h));
+		display: flex;
+		align-items: center;
+		padding-block: 64px;
+	}
+
+	.eyebrow {
+		margin: 0 0 14px;
+		font-size: 12px;
+		font-weight: 700;
+		letter-spacing: 1.6px;
+		text-transform: uppercase;
+		color: var(--muted);
+	}
+
+	.hero h1 {
+		margin: 0 0 20px;
+		font-size: clamp(44px, 7vw, 96px);
+		font-weight: 300;
+		line-height: 1;
+		letter-spacing: -1.5px;
+	}
+
+	.hero__lead {
+		max-width: 620px;
+		margin: 0 0 36px;
+		font-size: clamp(17px, 1.4vw, 20px);
+		color: var(--muted);
+	}
+
+	.hero__facts {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 18px;
+		max-width: 980px;
+		margin: 0 0 40px;
+		padding: 0;
+		list-style: none;
+		font-size: 14px;
+	}
+	.hero__facts li { padding-top: 12px; border-top: 1px solid #c4c4c4; }
+	.hero__facts strong { display: block; font-size: 15px; }
+	.hero__facts span { color: var(--muted); }
+
+	@media (max-width: 900px) {
+		.hero__facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	}
+
+	@media (max-width: 767px) {
+		.hero__facts { grid-template-columns: 1fr; gap: 12px; }
+	}
+
+	.hero__scroll {
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+		font-size: 14px;
+		text-decoration: none;
+		color: var(--ink);
+	}
+	.hero__scroll::after { content: "↓"; }
+
+	.notice {
+		display: none;
+		max-width: 620px;
+		margin: 0 0 28px;
+		padding: 12px 16px;
+		border-inline-start: 3px solid var(--accent);
+		background: var(--tint);
+		font-size: 14px;
+	}
+	.notice.is-shown { display: block; }
+
+	/* ---- Demo intros ---- */
+	.demo-intro {
+		padding-block: clamp(64px, 10vh, 120px) clamp(8px, 2vh, 24px);
+		border-top: 1px solid var(--rule);
+	}
+
+	.demo-intro h2 {
+		margin: 0 0 12px;
+		font-size: clamp(26px, 3vw, 36px);
+		font-weight: 300;
+		line-height: 1.15;
+	}
+
+	.demo-intro p:not(.eyebrow) {
+		max-width: 720px;
+		margin: 0;
+		color: var(--muted);
+	}
+
+	.demo-intro code {
+		font-size: 0.88em;
+		padding: 1px 5px;
+		background: var(--tint);
+		border-radius: 3px;
+		color: var(--ink);
+	}
+
+	.feature-list {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		margin: 18px 0 0;
+		padding: 0;
+		list-style: none;
+		font-size: 13px;
+	}
+	.feature-list li {
+		padding: 4px 10px;
+		border: 1px solid #d6d6d6;
+		border-radius: 999px;
+		color: var(--ink);
+	}
+
+	.demo-tinted { background: var(--tint); }
+
+	/* ---- Outro / footer ---- */
+	.outro {
+		padding-block: clamp(80px, 14vh, 160px);
+		border-top: 1px solid var(--rule);
+	}
+	.outro h2 { margin: 0 0 12px; font-size: clamp(26px, 3vw, 36px); font-weight: 300; }
+	.outro p { max-width: 680px; margin: 0; color: var(--muted); }
+
+	footer {
+		padding-block: 28px;
+		border-top: 1px solid var(--rule);
+		font-size: 13px;
+		color: var(--muted);
+	}
+
+	/* ---- Control panel (Demo 1) ---- */
+	.panel {
+		position: fixed;
+		inset-inline-end: 16px;
+		bottom: 16px;
+		z-index: 60;
+		width: min(300px, calc(100vw - 32px));
+		background: #fff;
+		border: 1px solid var(--rule);
+		box-shadow: 0 12px 36px rgba(0, 0, 0, 0.12);
+		font-size: 13px;
+	}
+
+	.panel:has(.panel__toggle[aria-expanded="false"]) { width: auto; }
+
+	.panel__toggle {
+		display: flex;
+		width: 100%;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		padding: 12px 16px;
+		border: 0;
+		background: none;
+		font: inherit;
+		font-weight: 700;
+		color: var(--ink);
+		cursor: pointer;
+	}
+	.panel__toggle::after { content: "–"; font-weight: 300; font-size: 18px; line-height: 1; }
+	.panel__toggle[aria-expanded="false"]::after { content: "+"; }
+
+	.panel__body {
+		display: grid;
+		gap: 12px;
+		max-height: calc(100vh - 140px);
+		max-height: calc(100svh - 140px);
+		overflow-y: auto;
+		padding: 4px 16px 16px;
+		border-top: 1px solid var(--rule);
+	}
+	.panel__body[hidden] { display: none; }
+
+	.panel__hint { margin: 10px 0 0; color: var(--muted); }
+
+	.panel__group {
+		margin: 6px 0 0;
+		padding-top: 10px;
+		border-top: 1px solid var(--rule);
+		font-size: 11px;
+		font-weight: 700;
+		letter-spacing: 1.2px;
+		text-transform: uppercase;
+		color: var(--muted);
+	}
+
+	.field { display: grid; gap: 4px; }
+	.field > label, .field legend { font-weight: 600; }
+	.field select,
+	.field input[type="range"] { width: 100%; font: inherit; }
+	.field select {
+		padding: 6px 8px;
+		border: 1px solid #c4c4c4;
+		border-radius: 0;
+		background: #fff;
+		color: var(--ink);
+	}
+	.field output { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+	.checks { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 0; border: 0; }
+	.checks legend { margin-bottom: 4px; }
+	.checks label { display: inline-flex; align-items: center; gap: 6px; font-weight: 400; }
+	.checks--stack { flex-direction: column; }
+
+	.panel__actions { display: flex; gap: 8px; }
+	.panel__actions button {
+		flex: 1;
+		padding: 8px 10px;
+		border: 1px solid var(--ink);
+		background: #fff;
+		font: inherit;
+		color: var(--ink);
+		cursor: pointer;
+	}
+	.panel__actions button:hover { background: var(--ink); color: #fff; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#demo-pinned">Skip to the demo</a>
+
+<header class="demo-header">
+	<a class="demo-header__brand" href="#top">PSW <span>· Process Steps widget</span></a>
+	<nav aria-label="Demos">
+		<a href="#demo-pinned">Pinned</a>
+		<a href="#demo-all">All effects</a>
+		<a href="#demo-reveal">Reveal</a>
+		<a href="#demo-rtl">RTL</a>
+	</nav>
+</header>
+
+<main id="top">
+	<section class="hero">
+		<div class="wrap">
+			<p class="eyebrow">Elementor widget demo</p>
+			<h1>Process Steps</h1>
+			<p class="hero__lead">A numbered process list that pins to the screen and reveals one step at a time as you scroll. This page loads the plugin’s real CSS and JavaScript, and builds the same markup as the widget’s <code>render()</code>.</p>
+			<p class="notice" id="motion-notice" role="status">Reduced motion is turned on in your system settings, so the widget shows every step at once without animation. This is intended.</p>
+			<ul class="hero__facts">
+				<li><strong>3 modes</strong><span>Pinned, Reveal on scroll, None</span></li>
+				<li><strong>6 optional effects</strong><span>All off by default</span></li>
+				<li><strong>4 → 2 → 1 columns</strong><span>Desktop, tablet, mobile</span></li>
+				<li><strong>RTL &amp; LTR</strong><span>One stylesheet, logical properties</span></li>
+			</ul>
+			<a class="hero__scroll" href="#demo-pinned">Scroll to start</a>
+		</div>
+	</section>
+
+	<!-- ============ Demo 1 — Pinned (default design) ============ -->
+	<section class="demo-intro" id="demo-pinned" aria-labelledby="demo-pinned-title">
+		<div class="wrap">
+			<p class="eyebrow">Demo 1 · Default design</p>
+			<h2 id="demo-pinned-title">Pinned — sticky scroll reveal</h2>
+			<p>The section sticks under the 64px header (<code>Sticky Header Offset</code>), and every 55vh of scrolling reveals one more step. Scroll back up and they rewind. Open the <strong>Controls</strong> panel to switch any option or effect on; each change re-renders the widget the same way the Elementor editor does.</p>
+		</div>
+	</section>
+	<div class="elementor-element elementor-widget elementor-widget-psw-process-steps" id="demo1" data-widget_type="psw-process-steps.default"></div>
+
+	<!-- ============ Demo 2 — Everything on ============ -->
+	<section class="demo-intro" id="demo-all" aria-labelledby="demo-all-title">
+		<div class="wrap">
+			<p class="eyebrow">Demo 2 · All six effects</p>
+			<h2 id="demo-all-title">Everything on</h2>
+			<p>Each step brings its own image, the current step’s line fills as you scroll, earlier steps fade back, titles slide up from a mask, and the counter and bar track progress. Hover a step (or tab to it) for the accent line and arrow; every step links somewhere.</p>
+			<ul class="feature-list" aria-label="Enabled effects">
+				<li>Line follows scroll</li>
+				<li>Highlight current step</li>
+				<li>Title from a mask</li>
+				<li>Counter + progress bar</li>
+				<li>Image per step (crossfade + zoom)</li>
+				<li>Hover fill + link arrow</li>
+			</ul>
+		</div>
+	</section>
+	<div class="elementor-element elementor-widget elementor-widget-psw-process-steps" id="demo2" data-widget_type="psw-process-steps.default"></div>
+
+	<!-- ============ Demo 3 — Reveal ============ -->
+	<section class="demo-intro demo-tinted" id="demo-reveal" aria-labelledby="demo-reveal-title">
+		<div class="wrap">
+			<p class="eyebrow">Demo 3 · Style controls</p>
+			<h2 id="demo-reveal-title">Reveal on scroll — six steps, three columns</h2>
+			<p>No pinning: each step reveals once as it enters the screen. Styled with the widget’s own controls: <code>Columns: 3</code>, a 2px dark <code>Top Line</code>, and a green hover color for the line, number and title.</p>
+		</div>
+	</section>
+	<div class="elementor-element elementor-widget elementor-widget-psw-process-steps demo-tinted" id="demo3" data-widget_type="psw-process-steps.default"></div>
+
+	<!-- ============ Demo 4 — RTL ============ -->
+	<section class="demo-intro" id="demo-rtl" dir="rtl" lang="fa" aria-labelledby="demo-rtl-title">
+		<div class="wrap">
+			<p class="eyebrow">دموی ۴ · راست‌به‌چپ</p>
+			<h2 id="demo-rtl-title">نسخه فارسی (RTL)</h2>
+			<p>همان ویجت و همان فایل CSS، بدون استایل جداگانه. خط‌ها و نوار پیشرفت از سمت راست پر می‌شوند و فاصله‌ها با propertyهای منطقی خودکار برعکس می‌شوند. شماره‌ها با فیلد <code>Custom Number</code> فارسی شده‌اند.</p>
+		</div>
+	</section>
+	<div class="elementor-element elementor-widget elementor-widget-psw-process-steps" id="demo4" dir="rtl" lang="fa" data-widget_type="psw-process-steps.default"></div>
+
+	<section class="outro">
+		<div class="wrap">
+			<p class="eyebrow">That’s it</p>
+			<h2>Install the plugin to use it in Elementor</h2>
+			<p>Zip the <code>psw-widgets</code> folder, upload it under Plugins → Add New, activate it, and drag <strong>Process Steps</strong> from the <strong>PSW Widgets</strong> category. Every control, function and hook is documented in <code>psw-widgets/README.md</code>.</p>
+		</div>
+	</section>
+</main>
+
+<footer>
+	<div class="wrap">PSW Elementor Widgets · Process Steps 1.1.0 · Demo page (not part of the plugin)</div>
+</footer>
+
+<!-- ============ Control panel for Demo 1 ============ -->
+<aside class="panel" aria-label="Demo 1 controls">
+	<button class="panel__toggle" type="button" aria-expanded="false" aria-controls="panel-body">Controls · Demo 1</button>
+	<form class="panel__body" id="panel-body" hidden onsubmit="return false;">
+		<p class="panel__hint">Same options as the widget’s Content and Style tabs.</p>
+
+		<div class="field">
+			<label for="c-mode">Mode</label>
+			<select id="c-mode" name="mode">
+				<option value="pinned" selected>Pinned (sticky scroll reveal)</option>
+				<option value="reveal">Reveal on scroll</option>
+				<option value="none">None</option>
+			</select>
+		</div>
+
+		<div class="field">
+			<label for="c-cols">Columns (desktop, without images)</label>
+			<select id="c-cols" name="cols">
+				<option value="2">2</option>
+				<option value="3">3</option>
+				<option value="4" selected>4</option>
+			</select>
+		</div>
+
+		<div class="field">
+			<label for="c-layout">Step layout (desktop &amp; tablet)</label>
+			<select id="c-layout" name="layout">
+				<option value="auto" selected>Auto (inline when images are on)</option>
+				<option value="stacked">Stacked (number above)</option>
+				<option value="inline">Inline (number beside)</option>
+			</select>
+		</div>
+
+		<div class="field">
+			<label for="c-scroll">Scroll distance per step <output id="c-scroll-out" for="c-scroll">55vh</output></label>
+			<input id="c-scroll" name="scroll" type="range" min="20" max="120" step="5" value="55">
+		</div>
+
+		<div class="field">
+			<label for="c-format">Auto number format</label>
+			<select id="c-format" name="format">
+				<option value="padded" selected>Leading zero (01, 02)</option>
+				<option value="plain">Plain (1, 2)</option>
+			</select>
+		</div>
+
+		<fieldset class="field checks">
+			<legend>Show</legend>
+			<label><input type="checkbox" name="line" checked> Top line</label>
+			<label><input type="checkbox" name="number" checked> Number</label>
+		</fieldset>
+
+		<p class="panel__group">Effects</p>
+
+		<fieldset class="field checks checks--stack">
+			<legend class="screen-reader-text" hidden>Effects</legend>
+			<label><input type="checkbox" name="scrub"> Line follows scroll</label>
+			<label><input type="checkbox" name="focus"> Highlight current step</label>
+			<label><input type="checkbox" name="mask"> Title slides up from a mask</label>
+			<label><input type="checkbox" name="hover"> Line fill on hover</label>
+			<label><input type="checkbox" name="links"> Links + arrow</label>
+		</fieldset>
+
+		<div class="field">
+			<label for="c-indicator">Progress indicator (pinned)</label>
+			<select id="c-indicator" name="indicator">
+				<option value="none" selected>None</option>
+				<option value="counter">Counter (02 / 04)</option>
+				<option value="bar">Progress bar</option>
+				<option value="both">Counter + bar</option>
+			</select>
+		</div>
+
+		<p class="panel__group">Media</p>
+
+		<fieldset class="field checks">
+			<legend class="screen-reader-text" hidden>Media</legend>
+			<label><input type="checkbox" name="media"> Image per step</label>
+			<label><input type="checkbox" name="zoom"> Zoom</label>
+		</fieldset>
+
+		<div class="field">
+			<label for="c-media-pos">Image position</label>
+			<select id="c-media-pos" name="mediaPos">
+				<option value="start" selected>Start</option>
+				<option value="end">End</option>
+			</select>
+		</div>
+
+		<div class="panel__actions">
+			<button type="button" id="c-reset">Reset</button>
+			<button type="button" id="c-goto">Go to demo</button>
+		</div>
+	</form>
+</aside>
+
+<!-- 1) Stand-in for elementorFrontend.hooks + widget data + render() equivalent -->
+<script>
+(function () {
+	'use strict';
+
+	var HOOK = 'frontend/element_ready/psw-process-steps.default';
+	var actions = {};
+
+	// Minimal stand-in for Elementor's frontend hooks, so the plugin script
+	// registers itself exactly as it does on a real Elementor page.
+	window.elementorFrontend = {
+		hooks: {
+			addAction: function (name, callback) {
+				(actions[name] = actions[name] || []).push(callback);
+			}
+		}
+	};
+
+	function elementReady(scope) {
+		(actions[HOOK] || []).forEach(function (callback) {
+			callback([scope]); // Elementor passes a jQuery-like $scope; [0] is the element.
+		});
+	}
+
+	function esc(value) {
+		return String(value).replace(/[&<>"']/g, function (c) {
+			return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+		});
+	}
+
+	/* ---- Abstract placeholder images (inline SVG, no external files) ---- */
+	function svg(body, bg) {
+		return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+			'<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000">' +
+			'<rect width="800" height="1000" fill="' + bg + '"/>' + body + '</svg>'
+		);
+	}
+
+	var IMAGES = [
+		// Discover — horizon and a low sun
+		svg('<circle cx="400" cy="610" r="170" fill="#efe9de"/><rect y="610" width="800" height="390" fill="#cbc3b4"/><rect y="610" width="800" height="2" fill="#a89f8f"/>', '#ddd6c9'),
+		// Define — a plan grid
+		svg('<g stroke="#a9b3a6" stroke-width="2" fill="none"><rect x="120" y="170" width="560" height="660"/><path d="M120 390h560M120 610h560M307 170v660M493 170v660"/></g><rect x="307" y="390" width="186" height="220" fill="#e7ebe5"/>', '#c9d0c5'),
+		// Develop — material swatches
+		svg('<rect x="150" y="200" width="320" height="420" fill="#e4dfe7"/><rect x="330" y="330" width="320" height="420" fill="#b9b0bf"/><rect x="230" y="520" width="220" height="280" fill="#f1eef3"/>', '#cfc8d4'),
+		// Deliver — an arch
+		svg('<path d="M230 860V470a170 170 0 0 1 340 0v390z" fill="#efe6dc"/><path d="M300 860V500a100 100 0 0 1 200 0v360z" fill="#c8b5a3"/><rect y="860" width="800" height="140" fill="#bfa995"/>', '#d8c9bb')
+	];
+
+	// Inline SVG arrow — in WordPress this comes from the "Link Arrow → Icon" control.
+	var ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.3 5.3a1 1 0 0 1 1.4 0l6 6a1 1 0 0 1 0 1.4l-6 6a1 1 0 0 1-1.4-1.4l4.3-4.3H4a1 1 0 1 1 0-2h13.6l-4.3-4.3a1 1 0 0 1 0-1.4z"/></svg>';
+
+	var TAGS = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'div', 'span', 'p'];
+
+	// Mirrors Process_Steps::render() / content_template().
+	function renderWidget(s) {
+		var steps = s.steps || [];
+		if (!steps.length) return '';
+
+		var total = steps.length;
+		var tag = TAGS.indexOf(s.titleTag) > -1 ? s.titleTag : 'h3';
+		var mode = ['pinned', 'reveal', 'none'].indexOf(s.mode) > -1 ? s.mode : 'pinned';
+		var indicator = mode === 'pinned' && ['counter', 'bar', 'both'].indexOf(s.indicator) > -1 ? s.indicator : 'none';
+		var pad = function (n) { return s.padded && n < 10 ? '0' + n : String(n); };
+		var classes = ['psw-steps'];
+
+		if (!s.showNumber) classes.push('psw-steps--no-number');
+		if (s.showLine && mode === 'pinned' && s.scrub) classes.push('psw-steps--scrub');
+		if (mode !== 'none' && s.focus) classes.push('psw-steps--focus');
+		if (mode !== 'none' && s.mask) classes.push('psw-steps--mask');
+		if (s.showLine && s.hover) classes.push('psw-steps--hover');
+		if (s.arrowAlways) classes.push('psw-steps--arrow-always');
+		if (s.media) {
+			classes.push('psw-steps--has-media');
+			if (s.mediaEnd) classes.push('psw-steps--media-end');
+			if (s.mediaZoom) classes.push('psw-steps--media-zoom');
+		}
+		if (indicator !== 'none' && s.metaBottom) classes.push('psw-steps--meta-bottom');
+
+		var html = '<div class="' + classes.join(' ') + '" data-psw-steps="1" data-psw-mode="' + mode +
+			'" data-psw-enter="' + (s.enter / 100) + '" data-psw-editor="yes" style="--psw-steps: ' + total + ';">' +
+			'<div class="psw-steps__sticky">';
+
+		if (s.media) {
+			html += '<div class="psw-steps__layout"><div class="psw-steps__media">';
+			var mediaCount = 0;
+			steps.forEach(function (step, i) {
+				if (!step.image) return;
+				var first = mediaCount === 0;
+				html += '<figure class="psw-steps__media-item elementor-repeater-item-' + esc(step.id) + (first ? ' is-active' : (mediaCount === 1 ? ' is-near' : '')) + '" data-psw-index="' + i + '">' +
+					'<img src="' + esc(step.image) + '" class="psw-steps__img" alt="' + esc(step.alt || step.title) + '" width="800" height="1000" decoding="async" loading="' + (first && s.eager ? 'eager' : 'lazy') + '"></figure>';
+				mediaCount++;
+			});
+			html += '</div><div class="psw-steps__content">';
+		}
+
+		if (indicator !== 'none') {
+			html += '<div class="psw-steps__meta" aria-hidden="true">';
+			if (indicator !== 'bar') {
+				html += '<span class="psw-steps__counter" data-psw-pad="' + (s.padded ? '1' : '0') + '"><span class="psw-steps__counter-current">' + pad(1) +
+					'</span><span class="psw-steps__counter-sep">/</span><span class="psw-steps__counter-total">' + pad(total) + '</span></span>';
+			}
+			if (indicator !== 'counter') {
+				html += '<span class="psw-steps__bar"><span class="psw-steps__bar-fill"></span></span>';
+			}
+			html += '</div>';
+		}
+
+		html += '<ol class="psw-steps__list" role="list">';
+
+		steps.forEach(function (step, i) {
+			var custom = step.number ? String(step.number).trim() : '';
+			var number = custom || pad(i + 1);
+			var link = s.links && step.link;
+
+			html += '<li class="psw-steps__item elementor-repeater-item-' + esc(step.id) + '">';
+			if (s.showLine) {
+				html += '<span class="psw-steps__line" aria-hidden="true"></span>';
+			}
+			if (s.showNumber) {
+				html += '<span class="psw-steps__number" aria-hidden="true">' + esc(number) + '</span>';
+			}
+			if (s.showTitle && step.title) {
+				var text = '<span class="psw-steps__title-text">' + esc(step.title) + '</span>';
+				html += '<' + tag + ' class="psw-steps__title">' + (link
+					? '<a class="psw-steps__title-inner psw-steps__link" href="' + esc(step.link) + '">' + text + '<span class="psw-steps__arrow" aria-hidden="true">' + ARROW + '</span></a>'
+					: '<span class="psw-steps__title-inner">' + text + '</span>') + '</' + tag + '>';
+			}
+			if (s.showText && step.text) {
+				html += '<p class="psw-steps__text">' + esc(step.text) + '</p>';
+			}
+			html += '</li>';
+		});
+
+		html += '</ol>';
+		if (s.media) html += '</div></div>';
+		return html + '</div></div>';
+	}
+
+	function settings(overrides) {
+		var base = {
+			mode: 'pinned',
+			enter: 80,
+			showLine: true,
+			showNumber: true,
+			showTitle: true,
+			showText: true,
+			padded: true,
+			titleTag: 'h3',
+			scrub: false,
+			focus: false,
+			mask: false,
+			hover: false,
+			links: false,
+			arrowAlways: false,
+			indicator: 'none',
+			metaBottom: false,
+			media: false,
+			mediaEnd: false,
+			mediaZoom: false,
+			eager: false,
+			steps: []
+		};
+		for (var key in overrides) {
+			if (Object.prototype.hasOwnProperty.call(overrides, key)) base[key] = overrides[key];
+		}
+		return base;
+	}
+
+	var DESIGN_STEPS = [
+		{ id: 'a1', title: 'Discover', text: 'Discuss goals, site, budget and expectations.', link: '#demo-all', image: IMAGES[0] },
+		{ id: 'a2', title: 'Define', text: 'Agree scope, design direction and deliverables.', link: '#demo-all', image: IMAGES[1] },
+		{ id: 'a3', title: 'Develop', text: 'Refine layouts, materials and visual concepts.', link: '#demo-all', image: IMAGES[2] },
+		{ id: 'a4', title: 'Deliver', text: 'Issue agreed design package; confirm next steps.', link: '#demo-all', image: IMAGES[3] }
+	];
+
+	function copySteps(prefix) {
+		return DESIGN_STEPS.map(function (step) {
+			var copy = {};
+			for (var k in step) copy[k] = step[k];
+			copy.id = prefix + step.id;
+			return copy;
+		});
+	}
+
+	var demos = {
+		demo1: settings({ steps: copySteps('p') }),
+		demo2: settings({
+			scrub: true,
+			focus: true,
+			mask: true,
+			hover: true,
+			links: true,
+			indicator: 'both',
+			media: true,
+			mediaZoom: true,
+			steps: copySteps('e')
+		}),
+		demo3: settings({
+			mode: 'reveal',
+			steps: [
+				{ id: 'b1', title: 'Brief', text: 'Capture goals, audience and constraints on a single page.' },
+				{ id: 'b2', title: 'Research', text: 'Review the site, references and comparable projects.' },
+				{ id: 'b3', title: 'Concept', text: 'Explore two or three directions, then choose one.' },
+				{ id: 'b4', title: 'Design', text: 'Develop layouts, materials and the key details.' },
+				{ id: 'b5', title: 'Build', text: 'Coordinate production and check quality on site.' },
+				{ id: 'b6', title: 'Launch', text: 'Hand over, document, and plan the next phase.' }
+			]
+		}),
+		demo4: settings({
+			scrub: true,
+			focus: true,
+			mask: true,
+			indicator: 'both',
+			steps: [
+				{ id: 'c1', number: '۰۱', title: 'کشف', text: 'گفتگو درباره اهداف، سایت، بودجه و انتظارات.' },
+				{ id: 'c2', number: '۰۲', title: 'تعریف', text: 'توافق بر سر محدوده کار، جهت طراحی و خروجی‌ها.' },
+				{ id: 'c3', number: '۰۳', title: 'توسعه', text: 'پالایش چیدمان‌ها، متریال‌ها و ایده‌های بصری.' },
+				{ id: 'c4', number: '۰۴', title: 'تحویل', text: 'ارائه بسته طراحی توافق‌شده و تأیید گام‌های بعدی.' }
+			]
+		})
+	};
+
+	function mount(id) {
+		var el = document.getElementById(id);
+		if (!el) return;
+		el.innerHTML = renderWidget(demos[id]);
+		elementReady(el); // no-op until the plugin script has registered its hook
+	}
+
+	Object.keys(demos).forEach(mount);
+
+	window.PSWDemo = { demos: demos, settings: settings, mount: mount, steps: copySteps };
+})();
+</script>
+
+<!-- 2) The plugin's real script (same file Elementor enqueues via get_script_depends) -->
+<script src="psw-widgets/assets/js/process-steps.js"></script>
+
+<!-- 3) Demo 1 control panel -->
+<script>
+(function () {
+	'use strict';
+
+	var demo = window.PSWDemo;
+	if (!demo) return;
+
+	var form = document.getElementById('panel-body');
+	var toggle = document.querySelector('.panel__toggle');
+	var liveCss = document.getElementById('psw-demo1-live');
+	var scrollOut = document.getElementById('c-scroll-out');
+
+	var LAYOUT = {
+		inline: '--psw-item-cols: var(--psw-num-width, 44px) minmax(0, 1fr); --psw-num-row: 1 / span 2;' +
+			' --psw-content-col: 2; --psw-num-margin: 0; --psw-item-align: baseline;',
+		stacked: '--psw-item-cols: minmax(0, 1fr); --psw-num-row: auto; --psw-content-col: auto;' +
+			' --psw-num-margin: 0 0 clamp(10px, 1.2vw, 16px); --psw-item-align: stretch;'
+	};
+
+	// What Elementor would write to the page CSS for these control values.
+	function writeCss(cols, layout, scroll) {
+		var css = '#demo1 .psw-steps { --psw-step-scroll: ' + scroll + 'vh; }\n' +
+			'@media (max-width: 767px) { #demo1 .psw-steps { --psw-step-scroll: 40vh; } }\n' +
+			'@media (min-width: 1025px) { #demo1 .psw-steps:not(.psw-steps--has-media) .psw-steps__list { grid-template-columns: repeat(' + cols + ', minmax(0, 1fr)); } }\n';
+		// "Auto" prints nothing, like the widget: the stylesheet decides.
+		if (LAYOUT[layout]) {
+			css += '@media (min-width: 768px) { #demo1 .psw-steps__item { ' + LAYOUT[layout] + ' } }\n';
+		}
+		liveCss.textContent = css;
+	}
+
+	function apply() {
+		var s = demo.demos.demo1;
+		s.mode = form.mode.value;
+		s.padded = form.format.value === 'padded';
+		s.showLine = form.line.checked;
+		s.showNumber = form.number.checked;
+		s.scrub = form.scrub.checked;
+		s.focus = form.focus.checked;
+		s.mask = form.mask.checked;
+		s.hover = form.hover.checked;
+		s.links = form.links.checked;
+		s.indicator = form.indicator.value;
+		s.media = form.media.checked;
+		s.mediaZoom = form.zoom.checked;
+		s.mediaEnd = form.mediaPos.value === 'end';
+
+		scrollOut.textContent = form.scroll.value + 'vh';
+		form.scroll.disabled = s.mode !== 'pinned';
+		form.scrub.disabled = s.mode !== 'pinned' || !s.showLine;
+		form.hover.disabled = !s.showLine;
+		form.indicator.disabled = s.mode !== 'pinned';
+		form.cols.disabled = s.media;
+		form.zoom.disabled = form.mediaPos.disabled = !s.media;
+
+		writeCss(form.cols.value, form.layout.value, form.scroll.value);
+		demo.mount('demo1'); // re-render + element_ready, like the Elementor editor
+	}
+
+	form.addEventListener('change', apply);
+	form.scroll.addEventListener('input', function () {
+		scrollOut.textContent = form.scroll.value + 'vh';
+	});
+
+	document.getElementById('c-reset').addEventListener('click', function () {
+		form.reset();
+		demo.demos.demo1 = demo.settings({ steps: demo.steps('p') });
+		apply();
+	});
+
+	document.getElementById('c-goto').addEventListener('click', function () {
+		document.getElementById('demo-pinned').scrollIntoView();
+	});
+
+	function setOpen(open) {
+		toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+		form.hidden = !open;
+	}
+
+	toggle.addEventListener('click', function () {
+		setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+	});
+
+	// Start collapsed so the panel never covers the steps; open it from the button.
+	setOpen(false);
+	writeCss(4, 'auto', 55);
+	form.zoom.disabled = form.mediaPos.disabled = true;
+
+	var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+	if (reduce && reduce.matches) {
+		document.getElementById('motion-notice').classList.add('is-shown');
+	}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,763 @@
+# Persian (fa_IR) translation for PSW Elementor Widgets.
+# This file is distributed under the same license as the PSW Elementor Widgets plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: PSW Elementor Widgets 1.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 12:00+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: psw-widgets\n"
+"PO-Revision-Date: 2026-12-06 12:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: Persian\n"
+"Language: fa_IR\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. Description of the plugin
+#: psw-widgets.php:4
+msgid "Custom Elementor widgets. Includes \"Process Steps\" – a sticky, scroll-driven step reveal."
+msgstr "ویجت‌های سفارشی المنتور. شامل «مراحل فرایند»: نمایش مرحله‌به‌مرحله با اسکرول و بخش ثابت‌شونده."
+
+#: psw-widgets.php:143
+msgid "Activate Elementor"
+msgstr "فعال‌سازی المنتور"
+
+#: psw-widgets.php:146
+msgid "Install Elementor"
+msgstr "نصب المنتور"
+
+#. translators: 1: Plugin name, 2: Elementor.
+#: psw-widgets.php:152
+#, php-format
+msgid "\"%1$s\" requires \"%2$s\" to be installed and activated."
+msgstr "«%1$s» برای کار به نصب و فعال بودن «%2$s» نیاز دارد."
+
+#: psw-widgets.php:3 psw-widgets.php:153 psw-widgets.php:167 psw-widgets.php:182
+msgid "PSW Elementor Widgets"
+msgstr "ویجت‌های المنتور PSW"
+
+#: psw-widgets.php:154 psw-widgets.php:168
+msgid "Elementor"
+msgstr "المنتور"
+
+#. translators: 1: Plugin name, 2: PHP, 3: Required version.
+#: psw-widgets.php:166 psw-widgets.php:181
+#, php-format
+msgid "\"%1$s\" requires \"%2$s\" version %3$s or greater."
+msgstr "«%1$s» به «%2$s» نسخه %3$s یا بالاتر نیاز دارد."
+
+#: psw-widgets.php:208
+msgid "PSW Widgets"
+msgstr "ویجت‌های PSW"
+
+#: class-process-steps.php:42
+msgid "Process Steps"
+msgstr "مراحل فرایند"
+
+#: class-process-steps.php:105 class-process-steps.php:472 class-process-steps.php:897
+msgid "Start"
+msgstr "ابتدا"
+
+#: class-process-steps.php:109 class-process-steps.php:901
+msgid "Center"
+msgstr "وسط"
+
+#: class-process-steps.php:113 class-process-steps.php:476 class-process-steps.php:905
+msgid "End"
+msgstr "انتها"
+
+#: class-process-steps.php:120
+msgid "Justified"
+msgstr "تراز دوطرفه"
+
+#: class-process-steps.php:161
+msgid "Show"
+msgstr "نمایش"
+
+#: class-process-steps.php:162
+msgid "Hide"
+msgstr "پنهان"
+
+#: class-process-steps.php:183
+msgid "On"
+msgstr "روشن"
+
+#: class-process-steps.php:184
+msgid "Off"
+msgstr "خاموش"
+
+#: class-process-steps.php:199 class-process-steps.php:277
+msgid "Steps"
+msgstr "مراحل"
+
+#: class-process-steps.php:209
+msgid "Custom Number"
+msgstr "شماره دلخواه"
+
+#: class-process-steps.php:211
+msgid "Auto"
+msgstr "خودکار"
+
+#: class-process-steps.php:212
+msgid "Leave empty to number steps automatically."
+msgstr "برای شماره‌گذاری خودکار خالی بگذارید."
+
+#: class-process-steps.php:220 class-process-steps.php:351 class-process-steps.php:1428
+msgid "Title"
+msgstr "عنوان"
+
+#: class-process-steps.php:222
+msgid "Step title"
+msgstr "عنوان مرحله"
+
+#: class-process-steps.php:231 class-process-steps.php:383 class-process-steps.php:1451
+msgid "Description"
+msgstr "توضیحات"
+
+#: class-process-steps.php:234
+msgid "Short description of this step."
+msgstr "توضیح کوتاهی درباره این مرحله."
+
+#: class-process-steps.php:242
+msgid "Link"
+msgstr "لینک"
+
+#: class-process-steps.php:244
+msgid "https://your-link.com"
+msgstr "https://your-link.com"
+
+#: class-process-steps.php:245
+msgid "Optional. Makes the whole step clickable."
+msgstr "اختیاری. کل مرحله را قابل کلیک می‌کند."
+
+#: class-process-steps.php:253
+msgid "Image"
+msgstr "تصویر"
+
+#: class-process-steps.php:256
+msgid "Shown when \"Media\" is turned on."
+msgstr "وقتی «رسانه» روشن باشد نمایش داده می‌شود."
+
+#: class-process-steps.php:265
+msgid "Image Alt Text"
+msgstr "متن جایگزین تصویر"
+
+#: class-process-steps.php:267
+msgid "Defaults to the image alt, then the step title"
+msgstr "پیش‌فرض: متن جایگزین تصویر، و در غیر این صورت عنوان مرحله"
+
+#: class-process-steps.php:283
+msgid "Discover"
+msgstr "کشف"
+
+#: class-process-steps.php:284
+msgid "Discuss goals, site, budget and expectations."
+msgstr "گفتگو درباره اهداف، سایت، بودجه و انتظارات."
+
+#: class-process-steps.php:288
+msgid "Define"
+msgstr "تعریف"
+
+#: class-process-steps.php:289
+msgid "Agree scope, design direction and deliverables."
+msgstr "توافق بر سر محدوده کار، جهت طراحی و خروجی‌ها."
+
+#: class-process-steps.php:293
+msgid "Develop"
+msgstr "توسعه"
+
+#: class-process-steps.php:294
+msgid "Refine layouts, materials and visual concepts."
+msgstr "پالایش چیدمان‌ها، متریال‌ها و ایده‌های بصری."
+
+#: class-process-steps.php:298
+msgid "Deliver"
+msgstr "تحویل"
+
+#: class-process-steps.php:299
+msgid "Issue agreed design package; confirm next steps."
+msgstr "ارائه بسته طراحی توافق‌شده و تأیید گام‌های بعدی."
+
+#: class-process-steps.php:316
+msgid "Elements"
+msgstr "اجزا"
+
+#: class-process-steps.php:321 class-process-steps.php:1155
+msgid "Top Line"
+msgstr "خط بالایی"
+
+#: class-process-steps.php:326 class-process-steps.php:1405
+msgid "Number"
+msgstr "شماره"
+
+#: class-process-steps.php:332
+msgid "Show Number"
+msgstr "نمایش شماره"
+
+#: class-process-steps.php:337
+msgid "Auto Number Format"
+msgstr "قالب شماره خودکار"
+
+#: class-process-steps.php:341
+msgid "Leading zero (01, 02)"
+msgstr "با صفر ابتدایی (01، 02)"
+
+#: class-process-steps.php:342
+msgid "Plain (1, 2)"
+msgstr "ساده (1، 2)"
+
+#: class-process-steps.php:344
+msgid "Also used by the progress counter."
+msgstr "برای شمارنده پیشرفت هم استفاده می‌شود."
+
+#: class-process-steps.php:357
+msgid "Show Title"
+msgstr "نمایش عنوان"
+
+#: class-process-steps.php:362
+msgid "Title HTML Tag"
+msgstr "تگ HTML عنوان"
+
+#: class-process-steps.php:389
+msgid "Show Description"
+msgstr "نمایش توضیحات"
+
+#: class-process-steps.php:394 class-process-steps.php:1474
+msgid "Link Arrow"
+msgstr "فلش لینک"
+
+#: class-process-steps.php:397
+msgid "Shown after the title of steps that have a link."
+msgstr "بعد از عنوان مراحلی که لینک دارند نمایش داده می‌شود."
+
+#: class-process-steps.php:404
+msgid "Icon"
+msgstr "آیکون"
+
+#: class-process-steps.php:418
+msgid "Show Arrow"
+msgstr "نمایش فلش"
+
+#: class-process-steps.php:422
+msgid "On hover"
+msgstr "هنگام هاور"
+
+#: class-process-steps.php:423
+msgid "Always"
+msgstr "همیشه"
+
+#: class-process-steps.php:425
+msgid "Touch screens always show it."
+msgstr "در صفحه‌های لمسی همیشه نمایش داده می‌شود."
+
+#: class-process-steps.php:439 class-process-steps.php:1579
+msgid "Media"
+msgstr "رسانه"
+
+#: class-process-steps.php:447
+msgid "Image per Step"
+msgstr "تصویر برای هر مرحله"
+
+#: class-process-steps.php:450
+msgid "Adds an image column that changes to the current step's image. Set each image in the Steps list."
+msgstr "یک ستون تصویر اضافه می‌کند که به تصویر مرحله فعلی تغییر می‌کند. تصویر هر مرحله را در فهرست مراحل تنظیم کنید."
+
+#: class-process-steps.php:468
+msgid "Image Position"
+msgstr "موقعیت تصویر"
+
+#: class-process-steps.php:482
+msgid "On mobile the image always sits above the steps."
+msgstr "در موبایل تصویر همیشه بالای مراحل قرار می‌گیرد."
+
+#: class-process-steps.php:490
+msgid "Image Transition"
+msgstr "انتقال تصویر"
+
+#: class-process-steps.php:494
+msgid "Crossfade"
+msgstr "محوشدن متقاطع"
+
+#: class-process-steps.php:495
+msgid "Crossfade + zoom"
+msgstr "محوشدن متقاطع + زوم"
+
+#: class-process-steps.php:504
+msgid "Load First Image Immediately"
+msgstr "بارگذاری فوری تصویر اول"
+
+#: class-process-steps.php:507
+msgid "Turn on when this widget is at the top of the page: the first image loads eagerly with high priority (better LCP). Other images always load lazily."
+msgstr "وقتی این ویجت بالای صفحه است روشن کنید: تصویر اول فوری و با اولویت بالا بارگذاری می‌شود (LCP بهتر). بقیه تصاویر همیشه با تأخیر (lazy) بارگذاری می‌شوند."
+
+#: class-process-steps.php:523
+msgid "Scroll Animation"
+msgstr "انیمیشن اسکرول"
+
+#: class-process-steps.php:531
+msgid "Mode"
+msgstr "حالت"
+
+#: class-process-steps.php:535
+msgid "Pinned (sticky scroll reveal)"
+msgstr "ثابت (آشکارسازی با اسکرول)"
+
+#: class-process-steps.php:536
+msgid "Reveal on scroll"
+msgstr "آشکارسازی هنگام اسکرول"
+
+#: class-process-steps.php:537 class-process-steps.php:625
+msgid "None"
+msgstr "هیچ‌کدام"
+
+#: class-process-steps.php:539
+msgid "Pinned keeps the section on screen and reveals one step per scroll distance. If the steps do not fit the screen height it falls back to \"Reveal on scroll\" automatically."
+msgstr "در حالت «ثابت»، بخش روی صفحه می‌ماند و با هر مقدار اسکرول یک مرحله ظاهر می‌شود. اگر مراحل در ارتفاع صفحه جا نشوند، ویجت خودکار به حالت «آشکارسازی هنگام اسکرول» می‌رود."
+
+#: class-process-steps.php:546
+msgid "Scroll Distance per Step"
+msgstr "مقدار اسکرول برای هر مرحله"
+
+#: class-process-steps.php:567
+msgid "Higher = slower reveal."
+msgstr "عدد بیشتر = آشکارسازی کندتر."
+
+#: class-process-steps.php:579
+msgid "Sticky Header Offset"
+msgstr "فاصله از هدر ثابت"
+
+#: class-process-steps.php:588
+msgid "Height of a fixed/sticky site header, so the pinned area starts below it."
+msgstr "ارتفاع هدر ثابت سایت، تا بخش ثابت‌شده زیر آن قرار بگیرد."
+
+#: class-process-steps.php:600
+msgid "Start Point"
+msgstr "نقطه شروع"
+
+#: class-process-steps.php:613
+msgid "The first step appears when the top of the widget reaches this point of the screen (from the top)."
+msgstr "مرحله اول وقتی ظاهر می‌شود که بالای ویجت به این نقطه از صفحه (از بالا) برسد."
+
+#: class-process-steps.php:621 class-process-steps.php:1802
+msgid "Progress Indicator"
+msgstr "نشانگر پیشرفت"
+
+#: class-process-steps.php:626
+msgid "Counter (02 / 04)"
+msgstr "شمارنده (02 / 04)"
+
+#: class-process-steps.php:627
+msgid "Progress bar"
+msgstr "نوار پیشرفت"
+
+#: class-process-steps.php:628
+msgid "Counter + bar"
+msgstr "شمارنده + نوار"
+
+#: class-process-steps.php:630
+msgid "Visible while the section is pinned."
+msgstr "تا وقتی بخش ثابت است دیده می‌شود."
+
+#: class-process-steps.php:640
+msgid "Indicator Position"
+msgstr "موقعیت نشانگر"
+
+#: class-process-steps.php:644
+msgid "Above the steps"
+msgstr "بالای مراحل"
+
+#: class-process-steps.php:645
+msgid "Below the steps"
+msgstr "زیر مراحل"
+
+#: class-process-steps.php:657
+msgid "Animate in Editor"
+msgstr "انیمیشن در ویرایشگر"
+
+#: class-process-steps.php:659
+msgid "Yes"
+msgstr "بله"
+
+#: class-process-steps.php:660
+msgid "No"
+msgstr "خیر"
+
+#: class-process-steps.php:663
+msgid "Turn off to keep all steps visible while editing."
+msgstr "برای اینکه هنگام ویرایش همه مراحل دیده شوند، خاموش کنید."
+
+#: class-process-steps.php:679
+msgid "Effects"
+msgstr "افکت‌ها"
+
+#: class-process-steps.php:687
+msgid "Line Follows Scroll"
+msgstr "پرشدن خط با اسکرول"
+
+#: class-process-steps.php:690
+msgid "The current step's line fills continuously as you scroll, instead of all at once."
+msgstr "خط مرحله فعلی به‌جای پرشدن یک‌باره، هم‌پای اسکرول پر می‌شود."
+
+#: class-process-steps.php:702
+msgid "Highlight Current Step"
+msgstr "برجسته‌کردن مرحله فعلی"
+
+#: class-process-steps.php:705
+msgid "Earlier steps fade back while a new one is revealed; all return to full strength at the end."
+msgstr "هنگام ظاهرشدن مرحله جدید، مراحل قبلی کم‌رنگ می‌شوند؛ در پایان همه دوباره کامل دیده می‌شوند."
+
+#: class-process-steps.php:714
+msgid "Title Reveal"
+msgstr "نمایش عنوان"
+
+#: class-process-steps.php:718
+msgid "Fade up"
+msgstr "محوشدن رو به بالا"
+
+#: class-process-steps.php:719
+msgid "Slide up from a mask"
+msgstr "لغزیدن از پشت ماسک"
+
+#: class-process-steps.php:728
+msgid "Line Fill on Hover"
+msgstr "پرشدن خط هنگام هاور"
+
+#: class-process-steps.php:731
+msgid "An accent line sweeps across the top of a step on hover and keyboard focus."
+msgstr "هنگام هاور یا فوکوس صفحه‌کلید، یک خط تأکیدی روی بالای مرحله کشیده می‌شود."
+
+#: class-process-steps.php:747
+msgid "Layout / Box"
+msgstr "چیدمان / کادر"
+
+#: class-process-steps.php:764 class-process-steps.php:782
+msgid "Columns"
+msgstr "ستون‌ها"
+
+#: class-process-steps.php:799
+msgid "Step Layout"
+msgstr "چیدمان مرحله"
+
+#: class-process-steps.php:804
+msgid "Auto (inline when images are on)"
+msgstr "خودکار (با تصویر، افقی)"
+
+#: class-process-steps.php:805
+msgid "Stacked (number above)"
+msgstr "عمودی (شماره در بالا)"
+
+#: class-process-steps.php:806
+msgid "Inline (number beside)"
+msgstr "افقی (شماره در کنار)"
+
+#: class-process-steps.php:808
+msgid "Auto keeps the number above the title, and moves it beside the title when \"Image per Step\" is on, so the single text column fits the pinned screen."
+msgstr "حالت خودکار شماره را بالای عنوان نگه می‌دارد و وقتی «تصویر برای هر مرحله» روشن است آن را کنار عنوان می‌برد تا ستون متن در صفحه‌ی ثابت جا شود."
+
+#: class-process-steps.php:825
+msgid "Number Column Width"
+msgstr "عرض ستون شماره"
+
+#: class-process-steps.php:837
+msgid "Used by the \"Inline\" step layout. Default 44px."
+msgstr "در چیدمان «افقی» استفاده می‌شود. پیش‌فرض: 44px."
+
+#: class-process-steps.php:844
+msgid "Number Spacing"
+msgstr "فاصله شماره"
+
+#: class-process-steps.php:856
+msgid "Space between number and text in the \"Inline\" layout. Default 12px."
+msgstr "فاصله شماره تا متن در چیدمان «افقی». پیش‌فرض: 12px."
+
+#: class-process-steps.php:863
+msgid "Content Max Width"
+msgstr "حداکثر عرض محتوا"
+
+#: class-process-steps.php:893
+msgid "Content Position"
+msgstr "موقعیت محتوا"
+
+#: class-process-steps.php:924
+msgid "Vertical Position (Pinned)"
+msgstr "موقعیت عمودی (حالت ثابت)"
+
+#: class-process-steps.php:928 class-process-steps.php:1637
+msgid "Top"
+msgstr "بالا"
+
+#: class-process-steps.php:932 class-process-steps.php:1641
+msgid "Middle"
+msgstr "وسط"
+
+#: class-process-steps.php:936 class-process-steps.php:1645
+msgid "Bottom"
+msgstr "پایین"
+
+#: class-process-steps.php:956
+msgid "Column Gap"
+msgstr "فاصله ستون‌ها"
+
+#: class-process-steps.php:969
+msgid "Empty = design default (fluid 14–18px, tablet 24px)."
+msgstr "خالی = پیش‌فرض طرح (سیال 14 تا 18px، تبلت 24px)."
+
+#: class-process-steps.php:976
+msgid "Row Gap"
+msgstr "فاصله ردیف‌ها"
+
+#: class-process-steps.php:988
+msgid "Empty = design default (fluid 28–40px, tablet 32px, mobile 22px)."
+msgstr "خالی = پیش‌فرض طرح (سیال 28 تا 40px، تبلت 32px، موبایل 22px)."
+
+#: class-process-steps.php:995 class-process-steps.php:1034
+msgid "Padding"
+msgstr "فاصله داخلی"
+
+#: class-process-steps.php:1002
+msgid "Empty = design default (fluid 24–64px vertical, 16–26px horizontal)."
+msgstr "خالی = پیش‌فرض طرح (سیال؛ عمودی 24 تا 64px، افقی 16 تا 26px)."
+
+#: class-process-steps.php:1010
+msgid "Background"
+msgstr "پس‌زمینه"
+
+#: class-process-steps.php:1026
+msgid "Step Item"
+msgstr "آیتم مرحله"
+
+#: class-process-steps.php:1040
+msgid "Empty = design default (top 18–26px, end 0–16px)."
+msgstr "خالی = پیش‌فرض طرح (بالا 18 تا 26px، انتها 0 تا 16px)."
+
+#: class-process-steps.php:1047 class-process-steps.php:1740 class-process-steps.php:1973
+msgid "Border Radius"
+msgstr "گردی گوشه‌ها"
+
+#: class-process-steps.php:1060 class-process-steps.php:1213 class-process-steps.php:1332 class-process-steps.php:1531
+msgid "Normal"
+msgstr "عادی"
+
+#: class-process-steps.php:1092 class-process-steps.php:1233
+msgid "Hover"
+msgstr "هاور"
+
+#: class-process-steps.php:1107
+msgid "Border Color"
+msgstr "رنگ حاشیه"
+
+#: class-process-steps.php:1127 class-process-steps.php:1777
+msgid "Transition Duration"
+msgstr "مدت انتقال"
+
+#: class-process-steps.php:1164 class-process-steps.php:1908
+msgid "Thickness"
+msgstr "ضخامت"
+
+#: class-process-steps.php:1186
+msgid "Width"
+msgstr "عرض"
+
+#: class-process-steps.php:1219 class-process-steps.php:1239 class-process-steps.php:1338 class-process-steps.php:1358 class-process-steps.php:1537 class-process-steps.php:1556
+msgid "Color"
+msgstr "رنگ"
+
+#: class-process-steps.php:1255 class-process-steps.php:1947
+msgid "Track Color"
+msgstr "رنگ مسیر"
+
+#: class-process-steps.php:1258
+#, php-format
+msgid "The faint line the scroll fill runs along. Default: 8% black."
+msgstr "خط کم‌رنگی که پرشدن با اسکرول روی آن انجام می‌شود. پیش‌فرض: مشکی ۸٪."
+
+#: class-process-steps.php:1270
+msgid "Hover Fill Color"
+msgstr "رنگ پرشدن هنگام هاور"
+
+#: class-process-steps.php:1285
+msgid "Hover Fill Duration"
+msgstr "مدت پرشدن هنگام هاور"
+
+#: class-process-steps.php:1352 class-process-steps.php:1550
+msgid "Item Hover"
+msgstr "هاور روی مرحله"
+
+#: class-process-steps.php:1374
+msgid "Alignment"
+msgstr "چینش"
+
+#: class-process-steps.php:1387
+msgid "Margin"
+msgstr "فاصله خارجی"
+
+#: class-process-steps.php:1415
+msgid "Empty = design default (bottom 10–16px; 0 in Inline layout). Typography default: 20–26px, weight 300."
+msgstr "خالی = پیش‌فرض طرح (پایین 10 تا 16px؛ در چیدمان افقی 0). تایپوگرافی پیش‌فرض: 20 تا 26px، وزن 300."
+
+#: class-process-steps.php:1438
+msgid "Empty = design default (bottom 8–12px, mobile 4px). Typography default: 17–19px, weight 700."
+msgstr "خالی = پیش‌فرض طرح (پایین 8 تا 12px، موبایل 4px). تایپوگرافی پیش‌فرض: 17 تا 19px، وزن 700."
+
+#: class-process-steps.php:1461
+msgid "Empty = design default (0). Typography default: 14px, line height 1.75."
+msgstr "خالی = پیش‌فرض طرح (0). تایپوگرافی پیش‌فرض: 14px، ارتفاع خط 1.75."
+
+#: class-process-steps.php:1483
+msgid "Size"
+msgstr "اندازه"
+
+#: class-process-steps.php:1497
+msgid "Default 0.8em (relative to the title)."
+msgstr "پیش‌فرض: 0.8em (نسبت به عنوان)."
+
+#: class-process-steps.php:1507
+msgid "Spacing"
+msgstr "فاصله"
+
+#: class-process-steps.php:1588
+msgid "Image Column Width"
+msgstr "عرض ستون تصویر"
+
+#: class-process-steps.php:1614
+msgid "Gap"
+msgstr "فاصله"
+
+#: class-process-steps.php:1623
+msgid "Empty = fluid 24–80px."
+msgstr "خالی = سیال 24 تا 80px."
+
+#: class-process-steps.php:1633
+msgid "Vertical Alignment"
+msgstr "چینش عمودی"
+
+#: class-process-steps.php:1664
+msgid "Aspect Ratio"
+msgstr "نسبت ابعاد"
+
+#: class-process-steps.php:1688
+msgid "Max Height"
+msgstr "حداکثر ارتفاع"
+
+#: class-process-steps.php:1701
+#, php-format
+msgid "Empty = 70% of the screen height, so the pinned section fits."
+msgstr "خالی = ۷۰٪ ارتفاع صفحه، تا بخش ثابت‌شده در صفحه جا شود."
+
+#: class-process-steps.php:1712
+msgid "Object Fit"
+msgstr "نحوه قرارگیری تصویر"
+
+#: class-process-steps.php:1716
+msgid "Cover"
+msgstr "پوشاندن"
+
+#: class-process-steps.php:1717
+msgid "Contain"
+msgstr "جا دادن کامل"
+
+#: class-process-steps.php:1728
+msgid "Background Color"
+msgstr "رنگ پس‌زمینه"
+
+#: class-process-steps.php:1814
+msgid "Distance from Steps"
+msgstr "فاصله از مراحل"
+
+#: class-process-steps.php:1823
+msgid "Empty = fluid 20–36px."
+msgstr "خالی = سیال 20 تا 36px."
+
+#: class-process-steps.php:1834
+msgid "Counter to Bar Spacing"
+msgstr "فاصله شمارنده تا نوار"
+
+#: class-process-steps.php:1853
+msgid "Counter"
+msgstr "شمارنده"
+
+#: class-process-steps.php:1872
+msgid "Total Color"
+msgstr "رنگ کل"
+
+#: class-process-steps.php:1885
+msgid "Current Color"
+msgstr "رنگ مرحله فعلی"
+
+#: class-process-steps.php:1898
+msgid "Progress Bar"
+msgstr "نوار پیشرفت"
+
+#: class-process-steps.php:1927
+msgid "Max Width"
+msgstr "حداکثر عرض"
+
+#: class-process-steps.php:1936
+msgid "Empty = full width."
+msgstr "خالی = تمام عرض."
+
+#: class-process-steps.php:1960
+msgid "Fill Color"
+msgstr "رنگ پرشدن"
+
+#: class-process-steps.php:1999
+msgid "Animation"
+msgstr "انیمیشن"
+
+#: class-process-steps.php:2011
+msgid "Line Duration"
+msgstr "مدت خط"
+
+#: class-process-steps.php:2029
+msgid "Content Duration"
+msgstr "مدت محتوا"
+
+#: class-process-steps.php:2046
+msgid "Content Delay"
+msgstr "تأخیر محتوا"
+
+#: class-process-steps.php:2063
+msgid "Stagger"
+msgstr "فاصله زمانی پلکانی"
+
+#: class-process-steps.php:2071
+msgid "Extra delay between number, title and description."
+msgstr "تأخیر اضافه بین شماره، عنوان و توضیحات."
+
+#: class-process-steps.php:2081
+msgid "Slide Distance"
+msgstr "مسافت لغزش"
+
+#: class-process-steps.php:2107
+msgid "Easing"
+msgstr "منحنی حرکت"
+
+#: class-process-steps.php:2111
+msgid "Smooth (default)"
+msgstr "نرم (پیش‌فرض)"
+
+#: class-process-steps.php:2112
+msgid "Ease"
+msgstr "آرام"
+
+#: class-process-steps.php:2113
+msgid "Ease Out"
+msgstr "آرام در پایان"
+
+#: class-process-steps.php:2114
+msgid "Ease In Out"
+msgstr "آرام در شروع و پایان"
+
+#: class-process-steps.php:2115
+msgid "Linear"
+msgstr "خطی"
+
+#: class-process-steps.php:2126
+msgid "Earlier Steps Opacity"
+msgstr "شفافیت مراحل قبلی"
+
+#: class-process-steps.php:2136
+msgid "Used by \"Highlight Current Step\"."
+msgstr "در «برجسته‌کردن مرحله فعلی» استفاده می‌شود."

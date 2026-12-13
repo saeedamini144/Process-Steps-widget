@@ -1,0 +1,761 @@
+# Translation template for PSW Elementor Widgets.
+# This file is distributed under the same license as the PSW Elementor Widgets plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: PSW Elementor Widgets 1.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 12:00+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: psw-widgets\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+
+#. Description of the plugin
+#: psw-widgets.php:4
+msgid "Custom Elementor widgets. Includes \"Process Steps\" – a sticky, scroll-driven step reveal."
+msgstr ""
+
+#: psw-widgets.php:143
+msgid "Activate Elementor"
+msgstr ""
+
+#: psw-widgets.php:146
+msgid "Install Elementor"
+msgstr ""
+
+#. translators: 1: Plugin name, 2: Elementor.
+#: psw-widgets.php:152
+#, php-format
+msgid "\"%1$s\" requires \"%2$s\" to be installed and activated."
+msgstr ""
+
+#: psw-widgets.php:3 psw-widgets.php:153 psw-widgets.php:167 psw-widgets.php:182
+msgid "PSW Elementor Widgets"
+msgstr ""
+
+#: psw-widgets.php:154 psw-widgets.php:168
+msgid "Elementor"
+msgstr ""
+
+#. translators: 1: Plugin name, 2: PHP, 3: Required version.
+#: psw-widgets.php:166 psw-widgets.php:181
+#, php-format
+msgid "\"%1$s\" requires \"%2$s\" version %3$s or greater."
+msgstr ""
+
+#: psw-widgets.php:208
+msgid "PSW Widgets"
+msgstr ""
+
+#: class-process-steps.php:42
+msgid "Process Steps"
+msgstr ""
+
+#: class-process-steps.php:105 class-process-steps.php:472 class-process-steps.php:897
+msgid "Start"
+msgstr ""
+
+#: class-process-steps.php:109 class-process-steps.php:901
+msgid "Center"
+msgstr ""
+
+#: class-process-steps.php:113 class-process-steps.php:476 class-process-steps.php:905
+msgid "End"
+msgstr ""
+
+#: class-process-steps.php:120
+msgid "Justified"
+msgstr ""
+
+#: class-process-steps.php:161
+msgid "Show"
+msgstr ""
+
+#: class-process-steps.php:162
+msgid "Hide"
+msgstr ""
+
+#: class-process-steps.php:183
+msgid "On"
+msgstr ""
+
+#: class-process-steps.php:184
+msgid "Off"
+msgstr ""
+
+#: class-process-steps.php:199 class-process-steps.php:277
+msgid "Steps"
+msgstr ""
+
+#: class-process-steps.php:209
+msgid "Custom Number"
+msgstr ""
+
+#: class-process-steps.php:211
+msgid "Auto"
+msgstr ""
+
+#: class-process-steps.php:212
+msgid "Leave empty to number steps automatically."
+msgstr ""
+
+#: class-process-steps.php:220 class-process-steps.php:351 class-process-steps.php:1428
+msgid "Title"
+msgstr ""
+
+#: class-process-steps.php:222
+msgid "Step title"
+msgstr ""
+
+#: class-process-steps.php:231 class-process-steps.php:383 class-process-steps.php:1451
+msgid "Description"
+msgstr ""
+
+#: class-process-steps.php:234
+msgid "Short description of this step."
+msgstr ""
+
+#: class-process-steps.php:242
+msgid "Link"
+msgstr ""
+
+#: class-process-steps.php:244
+msgid "https://your-link.com"
+msgstr ""
+
+#: class-process-steps.php:245
+msgid "Optional. Makes the whole step clickable."
+msgstr ""
+
+#: class-process-steps.php:253
+msgid "Image"
+msgstr ""
+
+#: class-process-steps.php:256
+msgid "Shown when \"Media\" is turned on."
+msgstr ""
+
+#: class-process-steps.php:265
+msgid "Image Alt Text"
+msgstr ""
+
+#: class-process-steps.php:267
+msgid "Defaults to the image alt, then the step title"
+msgstr ""
+
+#: class-process-steps.php:283
+msgid "Discover"
+msgstr ""
+
+#: class-process-steps.php:284
+msgid "Discuss goals, site, budget and expectations."
+msgstr ""
+
+#: class-process-steps.php:288
+msgid "Define"
+msgstr ""
+
+#: class-process-steps.php:289
+msgid "Agree scope, design direction and deliverables."
+msgstr ""
+
+#: class-process-steps.php:293
+msgid "Develop"
+msgstr ""
+
+#: class-process-steps.php:294
+msgid "Refine layouts, materials and visual concepts."
+msgstr ""
+
+#: class-process-steps.php:298
+msgid "Deliver"
+msgstr ""
+
+#: class-process-steps.php:299
+msgid "Issue agreed design package; confirm next steps."
+msgstr ""
+
+#: class-process-steps.php:316
+msgid "Elements"
+msgstr ""
+
+#: class-process-steps.php:321 class-process-steps.php:1155
+msgid "Top Line"
+msgstr ""
+
+#: class-process-steps.php:326 class-process-steps.php:1405
+msgid "Number"
+msgstr ""
+
+#: class-process-steps.php:332
+msgid "Show Number"
+msgstr ""
+
+#: class-process-steps.php:337
+msgid "Auto Number Format"
+msgstr ""
+
+#: class-process-steps.php:341
+msgid "Leading zero (01, 02)"
+msgstr ""
+
+#: class-process-steps.php:342
+msgid "Plain (1, 2)"
+msgstr ""
+
+#: class-process-steps.php:344
+msgid "Also used by the progress counter."
+msgstr ""
+
+#: class-process-steps.php:357
+msgid "Show Title"
+msgstr ""
+
+#: class-process-steps.php:362
+msgid "Title HTML Tag"
+msgstr ""
+
+#: class-process-steps.php:389
+msgid "Show Description"
+msgstr ""
+
+#: class-process-steps.php:394 class-process-steps.php:1474
+msgid "Link Arrow"
+msgstr ""
+
+#: class-process-steps.php:397
+msgid "Shown after the title of steps that have a link."
+msgstr ""
+
+#: class-process-steps.php:404
+msgid "Icon"
+msgstr ""
+
+#: class-process-steps.php:418
+msgid "Show Arrow"
+msgstr ""
+
+#: class-process-steps.php:422
+msgid "On hover"
+msgstr ""
+
+#: class-process-steps.php:423
+msgid "Always"
+msgstr ""
+
+#: class-process-steps.php:425
+msgid "Touch screens always show it."
+msgstr ""
+
+#: class-process-steps.php:439 class-process-steps.php:1579
+msgid "Media"
+msgstr ""
+
+#: class-process-steps.php:447
+msgid "Image per Step"
+msgstr ""
+
+#: class-process-steps.php:450
+msgid "Adds an image column that changes to the current step's image. Set each image in the Steps list."
+msgstr ""
+
+#: class-process-steps.php:468
+msgid "Image Position"
+msgstr ""
+
+#: class-process-steps.php:482
+msgid "On mobile the image always sits above the steps."
+msgstr ""
+
+#: class-process-steps.php:490
+msgid "Image Transition"
+msgstr ""
+
+#: class-process-steps.php:494
+msgid "Crossfade"
+msgstr ""
+
+#: class-process-steps.php:495
+msgid "Crossfade + zoom"
+msgstr ""
+
+#: class-process-steps.php:504
+msgid "Load First Image Immediately"
+msgstr ""
+
+#: class-process-steps.php:507
+msgid "Turn on when this widget is at the top of the page: the first image loads eagerly with high priority (better LCP). Other images always load lazily."
+msgstr ""
+
+#: class-process-steps.php:523
+msgid "Scroll Animation"
+msgstr ""
+
+#: class-process-steps.php:531
+msgid "Mode"
+msgstr ""
+
+#: class-process-steps.php:535
+msgid "Pinned (sticky scroll reveal)"
+msgstr ""
+
+#: class-process-steps.php:536
+msgid "Reveal on scroll"
+msgstr ""
+
+#: class-process-steps.php:537 class-process-steps.php:625
+msgid "None"
+msgstr ""
+
+#: class-process-steps.php:539
+msgid "Pinned keeps the section on screen and reveals one step per scroll distance. If the steps do not fit the screen height it falls back to \"Reveal on scroll\" automatically."
+msgstr ""
+
+#: class-process-steps.php:546
+msgid "Scroll Distance per Step"
+msgstr ""
+
+#: class-process-steps.php:567
+msgid "Higher = slower reveal."
+msgstr ""
+
+#: class-process-steps.php:579
+msgid "Sticky Header Offset"
+msgstr ""
+
+#: class-process-steps.php:588
+msgid "Height of a fixed/sticky site header, so the pinned area starts below it."
+msgstr ""
+
+#: class-process-steps.php:600
+msgid "Start Point"
+msgstr ""
+
+#: class-process-steps.php:613
+msgid "The first step appears when the top of the widget reaches this point of the screen (from the top)."
+msgstr ""
+
+#: class-process-steps.php:621 class-process-steps.php:1802
+msgid "Progress Indicator"
+msgstr ""
+
+#: class-process-steps.php:626
+msgid "Counter (02 / 04)"
+msgstr ""
+
+#: class-process-steps.php:627
+msgid "Progress bar"
+msgstr ""
+
+#: class-process-steps.php:628
+msgid "Counter + bar"
+msgstr ""
+
+#: class-process-steps.php:630
+msgid "Visible while the section is pinned."
+msgstr ""
+
+#: class-process-steps.php:640
+msgid "Indicator Position"
+msgstr ""
+
+#: class-process-steps.php:644
+msgid "Above the steps"
+msgstr ""
+
+#: class-process-steps.php:645
+msgid "Below the steps"
+msgstr ""
+
+#: class-process-steps.php:657
+msgid "Animate in Editor"
+msgstr ""
+
+#: class-process-steps.php:659
+msgid "Yes"
+msgstr ""
+
+#: class-process-steps.php:660
+msgid "No"
+msgstr ""
+
+#: class-process-steps.php:663
+msgid "Turn off to keep all steps visible while editing."
+msgstr ""
+
+#: class-process-steps.php:679
+msgid "Effects"
+msgstr ""
+
+#: class-process-steps.php:687
+msgid "Line Follows Scroll"
+msgstr ""
+
+#: class-process-steps.php:690
+msgid "The current step's line fills continuously as you scroll, instead of all at once."
+msgstr ""
+
+#: class-process-steps.php:702
+msgid "Highlight Current Step"
+msgstr ""
+
+#: class-process-steps.php:705
+msgid "Earlier steps fade back while a new one is revealed; all return to full strength at the end."
+msgstr ""
+
+#: class-process-steps.php:714
+msgid "Title Reveal"
+msgstr ""
+
+#: class-process-steps.php:718
+msgid "Fade up"
+msgstr ""
+
+#: class-process-steps.php:719
+msgid "Slide up from a mask"
+msgstr ""
+
+#: class-process-steps.php:728
+msgid "Line Fill on Hover"
+msgstr ""
+
+#: class-process-steps.php:731
+msgid "An accent line sweeps across the top of a step on hover and keyboard focus."
+msgstr ""
+
+#: class-process-steps.php:747
+msgid "Layout / Box"
+msgstr ""
+
+#: class-process-steps.php:764 class-process-steps.php:782
+msgid "Columns"
+msgstr ""
+
+#: class-process-steps.php:799
+msgid "Step Layout"
+msgstr ""
+
+#: class-process-steps.php:804
+msgid "Auto (inline when images are on)"
+msgstr ""
+
+#: class-process-steps.php:805
+msgid "Stacked (number above)"
+msgstr ""
+
+#: class-process-steps.php:806
+msgid "Inline (number beside)"
+msgstr ""
+
+#: class-process-steps.php:808
+msgid "Auto keeps the number above the title, and moves it beside the title when \"Image per Step\" is on, so the single text column fits the pinned screen."
+msgstr ""
+
+#: class-process-steps.php:825
+msgid "Number Column Width"
+msgstr ""
+
+#: class-process-steps.php:837
+msgid "Used by the \"Inline\" step layout. Default 44px."
+msgstr ""
+
+#: class-process-steps.php:844
+msgid "Number Spacing"
+msgstr ""
+
+#: class-process-steps.php:856
+msgid "Space between number and text in the \"Inline\" layout. Default 12px."
+msgstr ""
+
+#: class-process-steps.php:863
+msgid "Content Max Width"
+msgstr ""
+
+#: class-process-steps.php:893
+msgid "Content Position"
+msgstr ""
+
+#: class-process-steps.php:924
+msgid "Vertical Position (Pinned)"
+msgstr ""
+
+#: class-process-steps.php:928 class-process-steps.php:1637
+msgid "Top"
+msgstr ""
+
+#: class-process-steps.php:932 class-process-steps.php:1641
+msgid "Middle"
+msgstr ""
+
+#: class-process-steps.php:936 class-process-steps.php:1645
+msgid "Bottom"
+msgstr ""
+
+#: class-process-steps.php:956
+msgid "Column Gap"
+msgstr ""
+
+#: class-process-steps.php:969
+msgid "Empty = design default (fluid 14–18px, tablet 24px)."
+msgstr ""
+
+#: class-process-steps.php:976
+msgid "Row Gap"
+msgstr ""
+
+#: class-process-steps.php:988
+msgid "Empty = design default (fluid 28–40px, tablet 32px, mobile 22px)."
+msgstr ""
+
+#: class-process-steps.php:995 class-process-steps.php:1034
+msgid "Padding"
+msgstr ""
+
+#: class-process-steps.php:1002
+msgid "Empty = design default (fluid 24–64px vertical, 16–26px horizontal)."
+msgstr ""
+
+#: class-process-steps.php:1010
+msgid "Background"
+msgstr ""
+
+#: class-process-steps.php:1026
+msgid "Step Item"
+msgstr ""
+
+#: class-process-steps.php:1040
+msgid "Empty = design default (top 18–26px, end 0–16px)."
+msgstr ""
+
+#: class-process-steps.php:1047 class-process-steps.php:1740 class-process-steps.php:1973
+msgid "Border Radius"
+msgstr ""
+
+#: class-process-steps.php:1060 class-process-steps.php:1213 class-process-steps.php:1332 class-process-steps.php:1531
+msgid "Normal"
+msgstr ""
+
+#: class-process-steps.php:1092 class-process-steps.php:1233
+msgid "Hover"
+msgstr ""
+
+#: class-process-steps.php:1107
+msgid "Border Color"
+msgstr ""
+
+#: class-process-steps.php:1127 class-process-steps.php:1777
+msgid "Transition Duration"
+msgstr ""
+
+#: class-process-steps.php:1164 class-process-steps.php:1908
+msgid "Thickness"
+msgstr ""
+
+#: class-process-steps.php:1186
+msgid "Width"
+msgstr ""
+
+#: class-process-steps.php:1219 class-process-steps.php:1239 class-process-steps.php:1338 class-process-steps.php:1358 class-process-steps.php:1537 class-process-steps.php:1556
+msgid "Color"
+msgstr ""
+
+#: class-process-steps.php:1255 class-process-steps.php:1947
+msgid "Track Color"
+msgstr ""
+
+#: class-process-steps.php:1258
+#, php-format
+msgid "The faint line the scroll fill runs along. Default: 8% black."
+msgstr ""
+
+#: class-process-steps.php:1270
+msgid "Hover Fill Color"
+msgstr ""
+
+#: class-process-steps.php:1285
+msgid "Hover Fill Duration"
+msgstr ""
+
+#: class-process-steps.php:1352 class-process-steps.php:1550
+msgid "Item Hover"
+msgstr ""
+
+#: class-process-steps.php:1374
+msgid "Alignment"
+msgstr ""
+
+#: class-process-steps.php:1387
+msgid "Margin"
+msgstr ""
+
+#: class-process-steps.php:1415
+msgid "Empty = design default (bottom 10–16px; 0 in Inline layout). Typography default: 20–26px, weight 300."
+msgstr ""
+
+#: class-process-steps.php:1438
+msgid "Empty = design default (bottom 8–12px, mobile 4px). Typography default: 17–19px, weight 700."
+msgstr ""
+
+#: class-process-steps.php:1461
+msgid "Empty = design default (0). Typography default: 14px, line height 1.75."
+msgstr ""
+
+#: class-process-steps.php:1483
+msgid "Size"
+msgstr ""
+
+#: class-process-steps.php:1497
+msgid "Default 0.8em (relative to the title)."
+msgstr ""
+
+#: class-process-steps.php:1507
+msgid "Spacing"
+msgstr ""
+
+#: class-process-steps.php:1588
+msgid "Image Column Width"
+msgstr ""
+
+#: class-process-steps.php:1614
+msgid "Gap"
+msgstr ""
+
+#: class-process-steps.php:1623
+msgid "Empty = fluid 24–80px."
+msgstr ""
+
+#: class-process-steps.php:1633
+msgid "Vertical Alignment"
+msgstr ""
+
+#: class-process-steps.php:1664
+msgid "Aspect Ratio"
+msgstr ""
+
+#: class-process-steps.php:1688
+msgid "Max Height"
+msgstr ""
+
+#: class-process-steps.php:1701
+#, php-format
+msgid "Empty = 70% of the screen height, so the pinned section fits."
+msgstr ""
+
+#: class-process-steps.php:1712
+msgid "Object Fit"
+msgstr ""
+
+#: class-process-steps.php:1716
+msgid "Cover"
+msgstr ""
+
+#: class-process-steps.php:1717
+msgid "Contain"
+msgstr ""
+
+#: class-process-steps.php:1728
+msgid "Background Color"
+msgstr ""
+
+#: class-process-steps.php:1814
+msgid "Distance from Steps"
+msgstr ""
+
+#: class-process-steps.php:1823
+msgid "Empty = fluid 20–36px."
+msgstr ""
+
+#: class-process-steps.php:1834
+msgid "Counter to Bar Spacing"
+msgstr ""
+
+#: class-process-steps.php:1853
+msgid "Counter"
+msgstr ""
+
+#: class-process-steps.php:1872
+msgid "Total Color"
+msgstr ""
+
+#: class-process-steps.php:1885
+msgid "Current Color"
+msgstr ""
+
+#: class-process-steps.php:1898
+msgid "Progress Bar"
+msgstr ""
+
+#: class-process-steps.php:1927
+msgid "Max Width"
+msgstr ""
+
+#: class-process-steps.php:1936
+msgid "Empty = full width."
+msgstr ""
+
+#: class-process-steps.php:1960
+msgid "Fill Color"
+msgstr ""
+
+#: class-process-steps.php:1999
+msgid "Animation"
+msgstr ""
+
+#: class-process-steps.php:2011
+msgid "Line Duration"
+msgstr ""
+
+#: class-process-steps.php:2029
+msgid "Content Duration"
+msgstr ""
+
+#: class-process-steps.php:2046
+msgid "Content Delay"
+msgstr ""
+
+#: class-process-steps.php:2063
+msgid "Stagger"
+msgstr ""
+
+#: class-process-steps.php:2071
+msgid "Extra delay between number, title and description."
+msgstr ""
+
+#: class-process-steps.php:2081
+msgid "Slide Distance"
+msgstr ""
+
+#: class-process-steps.php:2107
+msgid "Easing"
+msgstr ""
+
+#: class-process-steps.php:2111
+msgid "Smooth (default)"
+msgstr ""
+
+#: class-process-steps.php:2112
+msgid "Ease"
+msgstr ""
+
+#: class-process-steps.php:2113
+msgid "Ease Out"
+msgstr ""
+
+#: class-process-steps.php:2114
+msgid "Ease In Out"
+msgstr ""
+
+#: class-process-steps.php:2115
+msgid "Linear"
+msgstr ""
+
+#: class-process-steps.php:2126
+msgid "Earlier Steps Opacity"
+msgstr ""
+
+#: class-process-steps.php:2136
+msgid "Used by \"Highlight Current Step\"."
+msgstr ""

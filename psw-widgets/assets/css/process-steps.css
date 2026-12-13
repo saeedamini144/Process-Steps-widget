@@ -1,0 +1,686 @@
+/* =========================================================
+   PSW – Process Steps
+   Sticky scroll reveal. Breakpoints match Elementor defaults:
+   tablet ≤1024px, mobile ≤767px.
+
+   Specificity: rules here use two classes (0,2,0) so they beat theme /
+   Elementor Kit heading styles (e.g. ".elementor-kit-5 h3" = 0,1,1), while
+   widget controls ({{WRAPPER}} …, 0,4,0+) always override them.
+
+   Every optional effect is behind a modifier class on .psw-steps, so the
+   default output is exactly the original design.
+   ========================================================= */
+
+/* ---- Scroll wrapper ---- */
+.psw-steps {
+	--psw-steps: 4;              /* step count, set in markup */
+	--psw-step-scroll: 55vh;     /* scroll distance per step */
+	--psw-offset: 0px;           /* fixed header height (px) */
+	--psw-v-align: center;
+	--psw-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+	--psw-line-duration: 0.7s;
+	--psw-reveal-duration: 0.6s;
+	--psw-delay-base: 0.15s;
+	--psw-delay-step: 0.1s;
+	--psw-distance: 20px;
+	--psw-hover-duration: 0.3s;
+	--psw-progress: 0;           /* 0..1, set by JS while pinned */
+
+	position: relative;
+}
+
+/* Pinned mode: wrapper gets extra height, inner box sticks */
+.psw-steps.is-pinned {
+	height: calc(100vh - var(--psw-offset) + var(--psw-steps) * var(--psw-step-scroll));
+	height: calc(100svh - var(--psw-offset) + var(--psw-steps) * var(--psw-step-scroll));
+}
+
+.psw-steps .psw-steps__sticky {
+	box-sizing: border-box;
+	padding-block: clamp(24px, 6vh, 64px);
+	padding-inline: clamp(16px, 4vw, 26px);
+}
+
+.psw-steps.is-pinned .psw-steps__sticky {
+	position: sticky;
+	top: var(--psw-offset);
+	height: calc(100vh - var(--psw-offset));
+	height: calc(100svh - var(--psw-offset));
+	display: flex;
+	flex-direction: column;
+	justify-content: var(--psw-v-align);
+	overflow: hidden;
+}
+
+/* ---- Before JS runs: reserve the final layout (no layout shift / CLS) ----
+   JS turns pinning on after the page has rendered, which made the widget
+   much taller and pushed the content below it down. With scripting on,
+   the pinned layout is applied from the first paint instead. Desktop only:
+   there the steps almost always fit the screen. If JS still picks reveal,
+   the extra height is removed below the screen, which is not a visible shift.
+   .is-ready (set by JS once the mode is decided) ends this; browsers without
+   the "scripting" media feature skip it and behave as before. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-width: 1025px) {
+	body:not(.elementor-editor-active) .psw-steps[data-psw-mode="pinned"]:not(.is-ready) {
+		height: calc(100vh - var(--psw-offset) + var(--psw-steps) * var(--psw-step-scroll));
+		height: calc(100svh - var(--psw-offset) + var(--psw-steps) * var(--psw-step-scroll));
+	}
+
+	body:not(.elementor-editor-active) .psw-steps[data-psw-mode="pinned"]:not(.is-ready) .psw-steps__sticky {
+		position: sticky;
+		top: var(--psw-offset);
+		height: calc(100vh - var(--psw-offset));
+		height: calc(100svh - var(--psw-offset));
+		display: flex;
+		flex-direction: column;
+		justify-content: var(--psw-v-align);
+		overflow: hidden;
+	}
+
+	body:not(.elementor-editor-active) .psw-steps[data-psw-mode="pinned"]:not(.is-ready) .psw-steps__meta {
+		display: flex;
+	}
+}
+
+/* ---- Steps grid ---- */
+.psw-steps .psw-steps__list {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: var(--psw-content-width, 1240px);
+	margin-block: 0;
+	margin-inline: auto;
+	padding: 0;
+	list-style: none;
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	column-gap: clamp(14px, 1.5vw, 18px);
+	row-gap: clamp(28px, 4vw, 40px);
+	font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* "Step Layout: Auto" with images: number beside the title, so the
+   single text column is short enough to stay pinned. A Stacked/Inline
+   choice in the control (scoped to {{WRAPPER}}) still wins.
+   The row gap follows the screen height for the same reason; the
+   "Row Gap" control overrides it. */
+.psw-steps--has-media .psw-steps__list {
+	row-gap: clamp(20px, 4vh, 40px);
+}
+
+.psw-steps.psw-steps--has-media .psw-steps__item {
+	--psw-item-cols: var(--psw-num-width, 44px) minmax(0, 1fr);
+	--psw-num-row: 1 / span 2;
+	--psw-content-col: 2;
+	--psw-num-margin: 0;
+	--psw-item-align: baseline;
+}
+
+/* ---- Step item ----
+   Layout is driven by custom properties so the "Step Layout" control can
+   switch between stacked and inline per breakpoint. */
+.psw-steps .psw-steps__item {
+	box-sizing: border-box;
+	position: relative;
+	margin: 0;
+	display: grid;
+	grid-template-columns: var(--psw-item-cols, minmax(0, 1fr));
+	column-gap: var(--psw-item-col-gap, 12px);
+	align-items: var(--psw-item-align, stretch);
+	align-content: start; /* don't spread rows when a neighbour is taller */
+	padding-block-start: clamp(18px, 2vw, 26px);
+	padding-inline-end: clamp(0px, 1.3vw, 16px);
+	transition:
+		background-color var(--psw-hover-duration) ease,
+		border-color var(--psw-hover-duration) ease,
+		box-shadow var(--psw-hover-duration) ease,
+		opacity var(--psw-reveal-duration) ease;
+}
+
+.psw-steps .psw-steps__item::marker {
+	content: none;
+}
+
+/* ---- Top line: track (span) + fill (::before) + hover accent (::after) ---- */
+.psw-steps .psw-steps__line {
+	position: absolute;
+	top: 0;
+	left: 0;
+	inset-inline-start: 0;
+	width: var(--psw-line-width, 100%);
+	height: var(--psw-line-height, 1px);
+	background-color: var(--psw-track-color, transparent);
+	pointer-events: none;
+}
+
+.psw-steps .psw-steps__line::before,
+.psw-steps .psw-steps__line::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	transform-origin: left center;
+}
+
+.psw-steps .psw-steps__line::before {
+	background-color: var(--psw-line-color, #c4c4c4);
+	transition: background-color var(--psw-hover-duration) ease;
+}
+
+.psw-steps .psw-steps__line::after {
+	display: none;
+	background-color: var(--psw-accent-color, #1a1a1a);
+	transform: scaleX(0);
+	transition: transform var(--psw-hover-fill-duration, 0.5s) var(--psw-ease);
+}
+
+[dir="rtl"] .psw-steps .psw-steps__line,
+.rtl .psw-steps .psw-steps__line {
+	left: auto;
+	right: 0;
+}
+
+[dir="rtl"] .psw-steps .psw-steps__line::before,
+[dir="rtl"] .psw-steps .psw-steps__line::after,
+.rtl .psw-steps .psw-steps__line::before,
+.rtl .psw-steps .psw-steps__line::after {
+	transform-origin: right center;
+}
+
+/* ---- Number ---- */
+.psw-steps .psw-steps__number {
+	display: block;
+	grid-row: var(--psw-num-row, auto);
+	margin: var(--psw-num-margin, 0 0 clamp(10px, 1.2vw, 16px));
+	font-size: clamp(20px, 1.1rem + 0.6vw, 26px);
+	font-weight: 300;
+	line-height: 1.2;
+	letter-spacing: 0.5px;
+	color: #5a5a5a;
+	transition: color var(--psw-hover-duration) ease;
+}
+
+/* ---- Title ---- */
+.psw-steps .psw-steps__title {
+	grid-column: var(--psw-content-col, auto);
+	margin: 0 0 clamp(8px, 1vw, 12px);
+	padding: 0;
+	font-family: inherit;
+	font-size: clamp(17px, 0.95rem + 0.3vw, 19px);
+	font-weight: 700;
+	line-height: 1.3;
+	letter-spacing: normal;
+	text-transform: none;
+	color: #1a1a1a;
+	transition: color var(--psw-hover-duration) ease;
+}
+
+.psw-steps .psw-steps__title-inner {
+	display: block;
+}
+
+/* Linked title: whole step is clickable via a stretched pseudo-element */
+.psw-steps .psw-steps__title .psw-steps__link,
+.psw-steps .psw-steps__title .psw-steps__link:hover,
+.psw-steps .psw-steps__title .psw-steps__link:focus {
+	color: inherit;
+	text-decoration: none;
+	box-shadow: none;
+}
+
+.psw-steps .psw-steps__link::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	z-index: 1;
+}
+
+.psw-steps .psw-steps__title .psw-steps__link:focus-visible {
+	outline: none;
+}
+
+.psw-steps .psw-steps__link:focus-visible::after {
+	outline: 2px solid currentColor;
+	outline-offset: 4px;
+}
+
+/* Arrow after a linked title */
+.psw-steps .psw-steps__arrow {
+	display: inline-flex;
+	align-items: center;
+	margin-inline-start: var(--psw-arrow-gap, 0.35em);
+	font-size: var(--psw-arrow-size, 0.8em);
+	line-height: 1;
+	vertical-align: middle;
+	opacity: 0;
+	transform: translateX(-4px);
+	transition:
+		opacity var(--psw-hover-duration) ease,
+		transform var(--psw-hover-duration) var(--psw-ease),
+		color var(--psw-hover-duration) ease;
+}
+
+.psw-steps .psw-steps__arrow svg {
+	width: 1em;
+	height: 1em;
+	fill: currentColor;
+}
+
+.psw-steps--arrow-always .psw-steps__arrow {
+	opacity: 1;
+	transform: none;
+}
+
+.psw-steps .psw-steps__item:hover .psw-steps__arrow,
+.psw-steps .psw-steps__item:focus-within .psw-steps__arrow {
+	opacity: 1;
+	transform: translateX(4px);
+}
+
+[dir="rtl"] .psw-steps .psw-steps__arrow,
+.rtl .psw-steps .psw-steps__arrow {
+	transform: scaleX(-1) translateX(-4px);
+}
+
+[dir="rtl"] .psw-steps--arrow-always .psw-steps__arrow,
+.rtl .psw-steps--arrow-always .psw-steps__arrow {
+	transform: scaleX(-1);
+}
+
+[dir="rtl"] .psw-steps .psw-steps__item:hover .psw-steps__arrow,
+[dir="rtl"] .psw-steps .psw-steps__item:focus-within .psw-steps__arrow,
+.rtl .psw-steps .psw-steps__item:hover .psw-steps__arrow,
+.rtl .psw-steps .psw-steps__item:focus-within .psw-steps__arrow {
+	transform: scaleX(-1) translateX(4px);
+}
+
+@media (hover: none) {
+	.psw-steps .psw-steps__arrow {
+		opacity: 1;
+		transform: none;
+	}
+
+	[dir="rtl"] .psw-steps .psw-steps__arrow,
+	.rtl .psw-steps .psw-steps__arrow {
+		transform: scaleX(-1);
+	}
+}
+
+/* ---- Description ---- */
+.psw-steps .psw-steps__text {
+	grid-column: var(--psw-content-col, auto);
+	margin: 0;
+	padding: 0;
+	font-size: 14px;
+	line-height: 1.75;
+	color: #444444;
+	transition: color var(--psw-hover-duration) ease;
+}
+
+/* No number: always a single column, even in the inline layout */
+.psw-steps--no-number .psw-steps__item {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.psw-steps--no-number .psw-steps__title,
+.psw-steps--no-number .psw-steps__text {
+	grid-column: auto;
+}
+
+/* =========================================================
+   Progress indicator (counter + bar) – only while pinned
+   ========================================================= */
+.psw-steps .psw-steps__meta {
+	display: none;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: var(--psw-content-width, 1240px);
+	margin-block: 0 var(--psw-meta-gap, clamp(20px, 3vh, 36px));
+	margin-inline: auto;
+	align-items: center;
+	gap: 20px;
+	font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+	font-size: 13px;
+	line-height: 1;
+	letter-spacing: 1px;
+	color: #8a8a8a;
+}
+
+.psw-steps.is-pinned .psw-steps__meta,
+.psw-steps.is-measuring .psw-steps__meta {
+	display: flex;
+}
+
+.psw-steps--meta-bottom .psw-steps__meta {
+	order: 2;
+	margin-block: var(--psw-meta-gap, clamp(20px, 3vh, 36px)) 0;
+}
+
+.psw-steps .psw-steps__counter {
+	flex: none;
+	display: inline-flex;
+	gap: 0.45em;
+	font-variant-numeric: tabular-nums;
+}
+
+.psw-steps .psw-steps__counter-current {
+	color: #1a1a1a;
+	font-weight: 700;
+}
+
+.psw-steps .psw-steps__bar {
+	position: relative;
+	flex: 1 1 auto;
+	max-width: var(--psw-bar-width, none);
+	height: var(--psw-bar-height, 2px);
+	overflow: hidden;
+	border-radius: var(--psw-bar-radius, 0);
+	background-color: var(--psw-bar-track, #e6e6e6);
+}
+
+.psw-steps .psw-steps__bar-fill {
+	position: absolute;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	background-color: var(--psw-bar-color, #1a1a1a);
+	transform: scaleX(var(--psw-progress, 0));
+	transform-origin: left center;
+	transition: transform 0.15s linear;
+}
+
+[dir="rtl"] .psw-steps .psw-steps__bar-fill,
+.rtl .psw-steps .psw-steps__bar-fill {
+	transform-origin: right center;
+}
+
+/* =========================================================
+   Media: one image per step, beside the steps
+   ========================================================= */
+.psw-steps .psw-steps__layout {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: var(--psw-content-width, 1240px);
+	margin-inline: auto;
+	display: grid;
+	grid-template-columns: var(--psw-media-width, 42%) minmax(0, 1fr);
+	column-gap: var(--psw-media-gap, clamp(24px, 5vw, 80px));
+	row-gap: 24px;
+	align-items: var(--psw-media-align, center);
+}
+
+.psw-steps--media-end .psw-steps__layout {
+	grid-template-columns: minmax(0, 1fr) var(--psw-media-width, 42%);
+}
+
+.psw-steps--media-end .psw-steps__media {
+	order: 2;
+}
+
+.psw-steps .psw-steps__content {
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+}
+
+.psw-steps .psw-steps__layout .psw-steps__list,
+.psw-steps .psw-steps__layout .psw-steps__meta {
+	max-width: none;
+}
+
+.psw-steps .psw-steps__media {
+	position: relative;
+	width: 100%;
+	aspect-ratio: var(--psw-media-ratio, 4 / 5);
+	max-height: var(--psw-media-max-h, 70vh);
+	max-height: var(--psw-media-max-h, 70svh);
+	overflow: hidden;
+	background-color: #f1f0ed;
+}
+
+/* Reveal mode, or the pinned fallback when everything is taller than the
+   screen (common on phones): the image sticks below the header while the
+   steps scroll past it, so each step's image change stays visible. */
+.psw-steps.is-enhanced:not(.is-pinned) .psw-steps__media {
+	position: sticky;
+	top: calc(var(--psw-offset, 0px) + 12px);
+	z-index: 2;
+	align-self: start;
+}
+
+/* Reveal mode is known from the markup: place the image the same way before
+   JS runs, so it doesn't jump from centred to top (CLS). */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+	body:not(.elementor-editor-active) .psw-steps[data-psw-mode="reveal"]:not(.is-ready) .psw-steps__media {
+		position: sticky;
+		top: calc(var(--psw-offset, 0px) + 12px);
+		z-index: 2;
+		align-self: start;
+	}
+}
+
+.psw-steps .psw-steps__media-item {
+	position: absolute;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	margin: 0;
+	opacity: 0;
+	transition:
+		opacity var(--psw-media-duration, 0.7s) ease,
+		transform calc(var(--psw-media-duration, 0.7s) * 2) var(--psw-ease);
+}
+
+.psw-steps .psw-steps__media-item.is-active {
+	opacity: 1;
+}
+
+/* Only the active image and its neighbours are rendered; the others are
+   display:none so loading="lazy" skips them until their step comes close
+   (all images sit in the same box, so otherwise they all load at once).
+   The markup marks image 1 active and image 2 near; JS keeps it current. */
+.psw-steps .psw-steps__media-item:not(.is-active):not(.is-near) {
+	display: none;
+}
+
+/* An image shown straight from display:none (fast scroll) still fades in.
+   Scoped to .is-ready so the first image is not faded on page load. */
+@starting-style {
+	.psw-steps.is-ready .psw-steps__media-item.is-active {
+		opacity: 0;
+	}
+
+	.psw-steps--media-zoom.is-ready .psw-steps__media-item.is-active {
+		transform: scale(1.06);
+	}
+}
+
+.psw-steps--media-zoom .psw-steps__media-item {
+	transform: scale(1.06);
+}
+
+.psw-steps--media-zoom .psw-steps__media-item.is-active {
+	transform: none;
+}
+
+.psw-steps .psw-steps__img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: var(--psw-media-fit, cover);
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+}
+
+/* =========================================================
+   Reveal states (only while JS is running)
+   ========================================================= */
+.psw-steps.is-enhanced .psw-steps__line::before {
+	transform: scaleX(0);
+	transition:
+		transform var(--psw-line-duration) var(--psw-ease),
+		background-color var(--psw-hover-duration) ease;
+}
+
+.psw-steps.is-enhanced .psw-steps__item > :not(.psw-steps__line) {
+	opacity: 0;
+	transform: translateY(var(--psw-distance));
+	transition:
+		opacity var(--psw-reveal-duration) ease,
+		transform var(--psw-reveal-duration) var(--psw-ease),
+		color var(--psw-hover-duration) ease;
+}
+
+.psw-steps.is-enhanced .psw-steps__item.is-visible .psw-steps__line::before {
+	transform: scaleX(1);
+}
+
+.psw-steps.is-enhanced .psw-steps__item.is-visible > :not(.psw-steps__line) {
+	opacity: 1;
+	transform: none;
+}
+
+/* Stagger: delay opacity + transform only, never the hover color */
+.psw-steps.is-enhanced .psw-steps__item.is-visible .psw-steps__number {
+	transition-delay: var(--psw-delay-base), var(--psw-delay-base), 0s;
+}
+
+.psw-steps.is-enhanced .psw-steps__item.is-visible .psw-steps__title {
+	transition-delay:
+		calc(var(--psw-delay-base) + var(--psw-delay-step)),
+		calc(var(--psw-delay-base) + var(--psw-delay-step)),
+		0s;
+}
+
+.psw-steps.is-enhanced .psw-steps__item.is-visible .psw-steps__text {
+	transition-delay:
+		calc(var(--psw-delay-base) + 2 * var(--psw-delay-step)),
+		calc(var(--psw-delay-base) + 2 * var(--psw-delay-step)),
+		0s;
+}
+
+/* ---- Effect: line follows scroll (pinned only) ---- */
+.psw-steps--scrub .psw-steps__item {
+	--psw-track-color: rgba(26, 26, 26, 0.08);
+}
+
+.psw-steps--scrub.is-pinned .psw-steps__item.is-visible .psw-steps__line::before {
+	transform: scaleX(var(--psw-fill, 1));
+	transition:
+		transform 0.15s linear,
+		background-color var(--psw-hover-duration) ease;
+}
+
+/* ---- Effect: highlight current step ---- */
+.psw-steps--focus.is-enhanced:not(.is-complete) .psw-steps__item.is-visible:not(.is-current):not(:hover):not(:focus-within) {
+	opacity: var(--psw-dim-opacity, 0.35);
+}
+
+/* ---- Effect: title slides up from a mask ---- */
+.psw-steps--mask .psw-steps__title {
+	overflow: hidden; /* the stretched link's ::after is positioned against the item, so it is not clipped */
+}
+
+.psw-steps--mask.is-enhanced .psw-steps__item > .psw-steps__title {
+	opacity: 1;
+	transform: none;
+}
+
+.psw-steps--mask.is-enhanced .psw-steps__title-inner {
+	transform: translateY(110%);
+	transition: transform var(--psw-reveal-duration) var(--psw-ease);
+}
+
+.psw-steps--mask.is-enhanced .psw-steps__item.is-visible .psw-steps__title-inner {
+	transform: none;
+	transition-delay: calc(var(--psw-delay-base) + var(--psw-delay-step));
+}
+
+/* ---- Effect: accent line sweeps across on hover / focus ---- */
+.psw-steps--hover .psw-steps__line::after {
+	display: block;
+}
+
+.psw-steps--hover .psw-steps__item:hover .psw-steps__line::after,
+.psw-steps--hover .psw-steps__item:focus-within .psw-steps__line::after {
+	transform: scaleX(1);
+}
+
+/* ---- Tablet (≤1024px): 2 × 2 ---- */
+@media (max-width: 1024px) {
+	.psw-steps .psw-steps__list {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		column-gap: 24px;
+		row-gap: 32px;
+	}
+
+	.psw-steps--has-media .psw-steps__list {
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: clamp(20px, 4vh, 32px);
+	}
+}
+
+/* ---- Mobile (≤767px): 1 column, compact rows ---- */
+@media (max-width: 767px) {
+	.psw-steps {
+		--psw-step-scroll: 40vh;
+		--psw-distance: 12px;
+	}
+
+	.psw-steps .psw-steps__list {
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 22px;
+	}
+
+	.psw-steps .psw-steps__item {
+		padding-block-start: 16px;
+		padding-inline-end: 0;
+	}
+
+	.psw-steps .psw-steps__number {
+		font-size: 22px;
+	}
+
+	.psw-steps .psw-steps__title {
+		margin-bottom: 4px;
+		font-size: 17px;
+	}
+
+	.psw-steps .psw-steps__text {
+		line-height: 1.65;
+	}
+
+	/* Image above the steps */
+	.psw-steps .psw-steps__layout,
+	.psw-steps--media-end .psw-steps__layout {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.psw-steps .psw-steps__layout .psw-steps__media {
+		order: -1;
+		aspect-ratio: var(--psw-media-ratio, 16 / 9);
+		max-height: var(--psw-media-max-h, 32vh);
+		max-height: var(--psw-media-max-h, 32svh);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.psw-steps .psw-steps__item,
+	.psw-steps .psw-steps__item > *,
+	.psw-steps .psw-steps__line::before,
+	.psw-steps .psw-steps__line::after,
+	.psw-steps .psw-steps__title-inner,
+	.psw-steps .psw-steps__arrow,
+	.psw-steps .psw-steps__media-item,
+	.psw-steps .psw-steps__bar-fill {
+		transition: none !important;
+	}
+}

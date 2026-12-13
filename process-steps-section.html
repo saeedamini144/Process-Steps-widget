@@ -1,0 +1,392 @@
+<style>
+  /* =========================================================
+     Process Steps – Sticky scroll reveal (pure HTML/CSS/JS)
+     Breakpoints match Elementor defaults: tablet ≤1024, mobile ≤767
+     ========================================================= */
+
+  /* ---- Scroll wrapper ---- */
+  .ps-scroll {
+    --ps-steps: 4;            /* set automatically by JS from item count */
+    --ps-step-scroll: 55vh;   /* scroll distance per step: higher = slower */
+    --ps-offset: 0px;         /* fixed header height, in px (set per breakpoint) */
+    position: relative;
+  }
+
+  /* Pinned mode: wrapper gets extra height, inner box sticks */
+  .ps-scroll.is-pinned {
+    height: calc(100vh - var(--ps-offset) + var(--ps-steps) * var(--ps-step-scroll));
+    height: calc(100svh - var(--ps-offset) + var(--ps-steps) * var(--ps-step-scroll));
+  }
+
+  .ps-scroll__sticky {
+    box-sizing: border-box;
+    padding-block: clamp(24px, 6vh, 64px);
+    padding-inline: clamp(16px, 4vw, 26px);
+  }
+
+  .ps-scroll.is-pinned .ps-scroll__sticky {
+    position: sticky;
+    top: var(--ps-offset);
+    height: calc(100vh - var(--ps-offset));
+    height: calc(100svh - var(--ps-offset));
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .ps-scroll .process-steps {
+    width: 100%;
+  }
+
+  /* ---- Steps grid ---- */
+  .process-steps {
+    --ps-line: #c4c4c4;
+    --ps-number: #5a5a5a;
+    --ps-title: #1a1a1a;
+    --ps-text: #444444;
+    --ps-gap: clamp(14px, 1.5vw, 18px);
+    --ps-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+    --ps-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(28px, 4vw, 40px) var(--ps-gap);
+    font-family: var(--ps-font);
+  }
+
+  .process-steps__item {
+    position: relative;
+    padding-top: clamp(18px, 2vw, 26px);
+    padding-inline-end: clamp(0px, 1.3vw, 16px);
+  }
+
+  /* Top line (pseudo-element so it can animate) */
+  .process-steps__item::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--ps-line);
+    transform-origin: left center;
+  }
+
+  [dir="rtl"] .process-steps__item::before {
+    transform-origin: right center;
+  }
+
+  .process-steps__number {
+    display: block;
+    margin: 0 0 clamp(10px, 1.2vw, 16px);
+    font-size: clamp(20px, 1.1rem + 0.6vw, 26px);
+    font-weight: 300;
+    line-height: 1.2;
+    letter-spacing: 0.5px;
+    color: var(--ps-number);
+  }
+
+  .process-steps__title {
+    margin: 0 0 clamp(8px, 1vw, 12px);
+    font-size: clamp(17px, 0.95rem + 0.3vw, 19px);
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--ps-title);
+  }
+
+  .process-steps__text {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--ps-text);
+  }
+
+  /* ---- Reveal states (only when JS is running) ---- */
+  .is-enhanced .process-steps__item::before {
+    transform: scaleX(0);
+    transition: transform 0.7s var(--ps-ease);
+  }
+
+  .is-enhanced .process-steps__item > * {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s var(--ps-ease);
+  }
+
+  .is-enhanced .process-steps__item.is-visible::before {
+    transform: scaleX(1);
+  }
+
+  .is-enhanced .process-steps__item.is-visible > * {
+    opacity: 1;
+    transform: none;
+  }
+
+  .is-enhanced .process-steps__item.is-visible .process-steps__number { transition-delay: 0.15s; }
+  .is-enhanced .process-steps__item.is-visible .process-steps__title  { transition-delay: 0.25s; }
+  .is-enhanced .process-steps__item.is-visible .process-steps__text   { transition-delay: 0.35s; }
+
+  /* ---- Tablet (≤1024px): 2 × 2 ---- */
+  @media (max-width: 1024px) {
+    .process-steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px 24px;
+    }
+  }
+
+  /* ---- Mobile (≤767px): 1 column, compact row layout so it fits the screen ---- */
+  @media (max-width: 767px) {
+    .ps-scroll {
+      --ps-step-scroll: 40vh;
+    }
+
+    .process-steps {
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    .process-steps__item {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      column-gap: 12px;
+      align-items: baseline;
+      padding-top: 16px;
+      padding-inline-end: 0;
+    }
+
+    .process-steps__number {
+      grid-row: 1 / span 2;
+      margin: 0;
+      font-size: 22px;
+    }
+
+    .process-steps__title {
+      grid-column: 2;
+      margin-bottom: 4px;
+      font-size: 17px;
+    }
+
+    .process-steps__text {
+      grid-column: 2;
+      line-height: 1.65;
+    }
+
+    .is-enhanced .process-steps__item > * {
+      transform: translateY(12px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .process-steps__item::before,
+    .process-steps__item > * {
+      transition: none !important;
+    }
+  }
+
+</style>
+
+<section class="ps-scroll" data-ps-scroll>
+  <div class="ps-scroll__sticky">
+    <ol class="process-steps">
+      <li class="process-steps__item">
+        <span class="process-steps__number" aria-hidden="true">01</span>
+        <h3 class="process-steps__title">Discover</h3>
+        <p class="process-steps__text">Discuss goals, site, budget and expectations.</p>
+      </li>
+
+      <li class="process-steps__item">
+        <span class="process-steps__number" aria-hidden="true">02</span>
+        <h3 class="process-steps__title">Define</h3>
+        <p class="process-steps__text">Agree scope, design direction and deliverables.</p>
+      </li>
+
+      <li class="process-steps__item">
+        <span class="process-steps__number" aria-hidden="true">03</span>
+        <h3 class="process-steps__title">Develop</h3>
+        <p class="process-steps__text">Refine layouts, materials and visual concepts.</p>
+      </li>
+
+      <li class="process-steps__item">
+        <span class="process-steps__number" aria-hidden="true">04</span>
+        <h3 class="process-steps__title">Deliver</h3>
+        <p class="process-steps__text">Issue agreed design package; confirm next steps.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<script>
+(function () {
+  'use strict';
+
+  var sections = document.querySelectorAll('[data-ps-scroll]');
+  if (!sections.length) return;
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  // First step appears when the section top passes this point of the viewport.
+  var ENTER_OFFSET = 0.8;
+  // Height-only viewport changes smaller than this (mobile toolbar) don't re-evaluate the mode.
+  var TOOLBAR_TOLERANCE = 120;
+
+  function onMediaChange(mq, cb) {
+    if (mq.addEventListener) mq.addEventListener('change', cb);
+    else mq.addListener(cb); // old Safari
+  }
+
+  function viewportHeight() {
+    var doc = document.documentElement.clientHeight;
+    return doc ? Math.min(window.innerHeight, doc) : window.innerHeight;
+  }
+
+  Array.prototype.forEach.call(sections, function (section) {
+    var sticky = section.querySelector('.ps-scroll__sticky');
+    var list = section.querySelector('.process-steps');
+    var items = Array.prototype.slice.call(section.querySelectorAll('.process-steps__item'));
+    var total = items.length;
+    if (!sticky || !list || !total) return;
+
+    section.style.setProperty('--ps-steps', total);
+
+    var mode = null;          // 'pinned' | 'reveal' | 'static'
+    var offset = 0;
+    var ticking = false;
+    var observer = null;
+    var resizeTimer = null;
+    var lastW = window.innerWidth;
+    var lastH = viewportHeight();
+
+    function readOffset() {
+      var v = parseFloat(getComputedStyle(section).getPropertyValue('--ps-offset'));
+      offset = isNaN(v) ? 0 : v;
+    }
+
+    function setVisible(count) {
+      items.forEach(function (item, i) {
+        item.classList.toggle('is-visible', i < count);
+      });
+    }
+
+    // Pin only when the whole list fits the screen; otherwise content would be clipped.
+    function fitsViewport() {
+      var cs = getComputedStyle(sticky);
+      var padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+      return list.offsetHeight + padY <= viewportHeight() - offset;
+    }
+
+    function pickMode() {
+      if (reduceMotion.matches) return 'static';
+      readOffset();
+      return fitsViewport() ? 'pinned' : 'reveal';
+    }
+
+    /* ---- Pinned mode: progress through the tall wrapper drives the reveal ---- */
+    function update() {
+      ticking = false;
+      if (mode !== 'pinned') return;
+
+      var rect = section.getBoundingClientRect();
+
+      if (rect.top > viewportHeight() * ENTER_OFFSET) {
+        setVisible(0);
+        return;
+      }
+
+      var scrollable = section.offsetHeight - sticky.offsetHeight;
+      var progress = scrollable > 0 ? (offset - rect.top) / scrollable : 1;
+      progress = Math.min(Math.max(progress, 0), 1);
+
+      // progress 0 -> step 1 (shown on enter), then one step per 1/total;
+      // the last slice is a short hold with all steps visible before unpinning.
+      setVisible(Math.min(1 + Math.floor(progress * total), total));
+    }
+
+    function onScroll() {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    }
+
+    /* ---- Reveal mode: no pinning, each step reveals when it enters view ---- */
+    function enableObserver() {
+      if (!('IntersectionObserver' in window)) {
+        setVisible(total);
+        return;
+      }
+      observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: '0px 0px -12% 0px' });
+
+      items.forEach(function (item) { observer.observe(item); });
+    }
+
+    function teardown() {
+      section.classList.remove('is-pinned');
+      if (observer) {
+        observer.disconnect();
+        observer = null;
+      }
+    }
+
+    function setMode(next) {
+      if (next === mode) {
+        if (mode === 'pinned') onScroll();
+        return;
+      }
+      teardown();
+      mode = next;
+
+      if (mode === 'static') {
+        section.classList.remove('is-enhanced');
+        setVisible(total);
+        return;
+      }
+
+      section.classList.add('is-enhanced');
+
+      if (mode === 'pinned') {
+        section.classList.add('is-pinned');
+        update();
+      } else {
+        setVisible(0);
+        enableObserver();
+      }
+    }
+
+    function onResize() {
+      onScroll();
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () {
+        var w = window.innerWidth;
+        var h = viewportHeight();
+        if (w === lastW && Math.abs(h - lastH) < TOOLBAR_TOLERANCE) return;
+        lastW = w;
+        lastH = h;
+        setMode(pickMode());
+      }, 150);
+    }
+
+    setMode(pickMode());
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onResize);
+    window.addEventListener('orientationchange', onResize);
+    onMediaChange(reduceMotion, function () { setMode(pickMode()); });
+
+    // Web fonts can change text height; re-check the fit once they load.
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () { setMode(pickMode()); });
+    }
+  });
+})();
+</script>
