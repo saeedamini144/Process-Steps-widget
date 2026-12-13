@@ -1,9 +1,12 @@
 <?php
 /**
  * Plugin Name:       PSW Elementor Widgets
+ * Plugin URI:		  https://github.com/saeedamini144/Process-Steps-widget
  * Description:       Custom Elementor widgets. Includes "Process Steps" – a sticky, scroll-driven step reveal.
  * Version:           1.1.1
- * Author:            PSW
+ * Author:            Saeed Amini
+ * Author URI:        https://github.com/saeedamini144
+ * License:           GPL-2.0-or-later
  * Text Domain:       psw-widgets
  * Domain Path:       /languages
  * Requires at least: 6.0
